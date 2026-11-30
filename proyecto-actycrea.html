@@ -104,7 +104,7 @@ a{color:#0F0F0F;text-decoration:none}a:hover{color:#5E5C57}
 .lg-cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gg);row-gap:24px}
 .lg-cols > *{min-width:0}
 .lg-nav-pill .lg-link[aria-current="page"]{background:color-mix(in srgb,var(--fg) 10%,transparent)}
-.lg-tag{background:var(--bg);display:inline-flex;align-items:center;min-height:34px;padding:0 14px 4px;border:1px solid color-mix(in srgb,var(--fg) 25%,transparent);border-radius:999px;font-size:17px}
+.lg-tag{display:inline-flex;align-items:center;gap:9px;font-size:17px;line-height:1.3;color:color-mix(in srgb,var(--fg) 72%,transparent)}.lg-tag::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5;transform:translateY(.1em)}*:has(> .lg-tag){column-gap:22px !important;row-gap:8px !important}
 @media (max-width:860px){.lg-cols > *{grid-column:1 / -1 !important}}
 .lg-nav-pill{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:21;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid color-mix(in srgb,var(--fg) 10%,transparent);border-radius:999px;padding:4px}
 .lg-nav-pill .lg-link{color:var(--fg) !important;padding:7px 16px 9px;line-height:1.2;border-radius:999px;transition:background-color .3s ease}
@@ -223,6 +223,37 @@ html,body{overflow-x:clip}
 .pj-tools ul{display:flex;gap:10px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
 .pj-tools li{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);font-size:15px;font-weight:500}
 .pj-tools li img{display:block;width:26px;height:26px;object-fit:contain;border-radius:6px}
+@media (max-width:640px){.lg-fcols{grid-template-columns:1fr !important;gap:28px !important}.lg-cta{font-size:15vw !important;gap:12px !important}.lg-cta > span{white-space:nowrap}}
+.lg-mfoot{grid-template-columns:auto auto !important;justify-content:space-between}.lg-mfoot a[href^="mailto"],.lg-fcols a[href^="mailto"]{white-space:nowrap}@media (max-width:360px){.lg-mfoot{grid-template-columns:1fr !important}}@media (min-width:641px) and (max-width:980px){.lg-fcols{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.lg-fcols > div:first-child{grid-column:1 / -1}}
+.ac-mob-t{grid-column:1 / span 4;display:flex;flex-direction:column;gap:16px}
+.ac-mob-t p{margin:0;font-size:clamp(20px,1.8vw,26px);line-height:1.3;font-weight:500}
+.ac-mob-v{grid-column:6 / span 7;display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,40px);align-items:start}
+.ac-phone{border-radius:clamp(22px,2.6vw,40px);padding:clamp(6px,.7vw,10px);background:#0F0F0F;box-shadow:0 40px 80px -40px rgba(15,15,15,.55)}
+.ac-phone:nth-child(2){margin-top:clamp(40px,6vw,96px)}
+.ac-phone video{display:block;width:100%;height:auto;aspect-ratio:600 / 1302;border-radius:clamp(16px,2vw,30px);object-fit:cover;background:#0F0F0F}
+@media (max-width:767px){.ac-mob-t,.ac-mob-v{grid-column:1 / -1}}
+.mg-wf{position:relative;height:260vh;margin-bottom:clamp(24px,3vw,48px)}
+.mg-wf-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:112px var(--gm) clamp(48px,7svh,80px)}
+.mg-wf-head{margin-bottom:clamp(20px,5svh,56px)}
+.mg-wf-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.mg-wf-head h2{margin:0;font-size:clamp(30px,3.6vw,56px);line-height:1;letter-spacing:-0.02em;font-weight:600;max-width:15em}
+.mg-wf .pj-browser{flex:none;width:min(100%,calc((100svh - 320px - clamp(20px,5svh,56px)) * 1.6 + 2px));margin:0 auto}
+.mg-wf-view{position:relative;aspect-ratio:16 / 10;overflow:hidden;container-type:size;cursor:none;touch-action:pan-y;background:#F4F4F1}
+.mg-wf-page{position:absolute;left:0;top:0;width:100%;translate:0 calc(var(--sp,0) * (-100% + 100cqh))}
+.mg-wf-page img{display:block;width:100%;height:auto}
+.mg-wf-lens{position:absolute;inset:0;clip-path:circle(var(--r,0px) at var(--x,50%) var(--y,50%))}
+.mg-wf-ring{position:absolute;left:0;top:0;width:calc(var(--r,0px) * 2);height:calc(var(--r,0px) * 2);margin:calc(var(--r,0px) * -1) 0 0 calc(var(--r,0px) * -1);border-radius:50%;border:1px solid #fff;box-shadow:0 0 0 1px rgba(15,15,15,.18),0 20px 50px -10px rgba(15,15,15,.35);transform:translate(var(--x,50%),var(--y,50%));pointer-events:none}
+.mg-wf-ring span{position:absolute;left:50%;top:100%;margin-top:10px;transform:translateX(-50%);white-space:nowrap;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.02em;text-transform:uppercase;color:#fff;background:#0F0F0F;padding:5px 10px;border-radius:999px}
+.mg-wf-tag{position:absolute;top:12px;left:12px;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;text-transform:uppercase;letter-spacing:.02em;padding:5px 10px;border-radius:999px;background:#0F0F0F;color:#F2F1ED;pointer-events:none}
+.mg-wf-view.is-open .mg-wf-tag,.mg-wf-view.is-open .mg-wf-ring{opacity:0}.mg-wf-tag,.mg-wf-ring{transition:opacity .3s}
+.mg-wf-foot{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;color:var(--muted)}
+.mg-wf-bar{flex:1 1 160px;max-width:320px;height:1px;background:color-mix(in srgb,var(--fg) 18%,transparent);align-self:center;position:relative}
+.mg-wf-bar i{position:absolute;left:0;top:-1px;height:3px;width:calc(var(--sp,0) * 100%);background:var(--fg)}
+@media (max-height:760px) and (min-width:861px){.mg-wf-pin{padding-top:92px;padding-bottom:44px}}
+@media (max-width:860px){.mg-wf{height:auto}.mg-wf-pin{position:relative;height:auto;padding-top:clamp(80px,12vw,120px)}.mg-wf .pj-browser{width:100%}.mg-sticky{position:static}.mg-mob{display:flex !important;flex-wrap:wrap;column-gap:4%;row-gap:40px}.mg-mob > div{width:100%}.mg-mob > div:nth-child(2),.mg-mob > div:nth-child(3){width:48%}.mg-mob > div:nth-child(3){margin-top:64px !important}.mg-kit > *{grid-column:1 / -1 !important}}
+.wf-figma{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:7px 14px 7px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);font-size:15px;font-weight:500;color:var(--fg)}
+.wf-figma img{display:block;width:auto;height:20px}
+@media (min-width:861px){.mg-wf.ac-wf{height:420vh}}
 </style>
 </head>
 <body>
@@ -249,7 +280,7 @@ html,body{overflow-x:clip}
 </div>
 </header>
 <nav class="lg-nav lg-nav-pill" aria-label="Principal" style="display: flex; align-items: center; gap: 2px; font-size: 18px; font-weight: 500">
-<a class="lg-link" aria-current="page" href="trabajos.html">Trabajos <span class="lg-mono" style="font-size: 11px">(10)</span></a>
+<a class="lg-link" aria-current="page" href="trabajos.html">Trabajos <span class="lg-mono" style="font-size: 11px">(11)</span></a>
 <a class="lg-link" href="servicios.html">Servicios</a>
 <a class="lg-link" href="sobre-mi.html">Sobre mí</a>
 </nav>
@@ -262,28 +293,40 @@ html,body{overflow-x:clip}
 <h1 aria-label="Actycrea" style="grid-column: 1 / span 11; margin: 0; font-size: clamp(56px, 9.5vw, 156px); line-height: 0.95; letter-spacing: -0.035em; font-weight: 600"><span class="lg-line" aria-hidden="true"><span class="lg-rise" style="animation-delay: 0.25s">Actycrea</span></span></h1>
 </div>
 <div class="lg-cols" style="margin-top: clamp(28px, 4vw, 56px)">
-<p class="lg-fade" style="grid-column: 1 / span 8; margin: 0; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.15; font-weight: 500; animation-delay: .7s">Las dos webs de la agencia: actycrea.studio, el estudio de diseño y estrategia, y actycrea.tech, su división tecnológica. Dos personalidades distintas para <em style="font-style: normal; color: var(--accent-text)">una misma casa</em>.</p>
+<p class="lg-fade" style="grid-column: 1 / span 8; margin: 0; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.15; font-weight: 500; animation-delay: .7s">Las dos webs de la agencia: actycrea.studio, el estudio de diseño y estrategia, y actycrea.tech, su división tecnológica. Dos personalidades distintas para una misma casa.</p>
 </div>
 <div class="lg-cols lg-fade" style="margin-top: clamp(40px, 5vw, 72px); padding-top: 20px; border-top: 1px solid var(--fg); animation-delay: .85s"><div style="grid-column: span 3; display: flex; flex-direction: column; gap: 8px"><span class="lg-mono" style="color: var(--muted)">Cliente</span><span style="font-size: 20px; font-weight: 500">Actycrea</span></div><div style="grid-column: span 3; display: flex; flex-direction: column; gap: 8px"><span class="lg-mono" style="color: var(--muted)">Proyecto</span><span style="font-size: 20px; font-weight: 500">Webs corporativas</span></div><div style="grid-column: span 3; display: flex; flex-direction: column; gap: 8px"><span class="lg-mono" style="color: var(--muted)">Disciplinas</span><span style="font-size: 20px; font-weight: 500">UX/UI · Diseño web · IA</span></div><div style="grid-column: span 3; display: flex; flex-direction: column; gap: 8px"><span class="lg-mono" style="color: var(--muted)">Webs</span><span style="font-size: 20px; font-weight: 500">actycrea.studio · actycrea.tech</span></div></div>
-<div class="pj-tools lg-fade" style="animation-delay: .95s"><span class="lg-mono" style="color: var(--muted)">Herramientas</span><ul><li><img src="img/figma.webp" alt="" width="133" height="200">Figma</li><li><img src="img/tool-ps.webp" alt="" width="160" height="160">Photoshop</li></ul></div>
-<div class="mg-heroimg"><img src="img/p/actycrea/m-studio.webp" alt="Portátil con la home de actycrea.studio" width="3200" height="1800"></div>
+<div class="pj-tools lg-fade" style="animation-delay: .95s"><span class="lg-mono" style="color: var(--muted)">Herramientas</span><ul><li><img src="img/figma.webp" alt="" width="133" height="200">Figma</li><li><img src="img/tool-ps.webp" alt="" width="160" height="160">Photoshop</li><li><img src="img/tool-ai.webp" alt="" width="160" height="160">Illustrator</li><li><img src="img/tool-id.webp" alt="" width="160" height="160">InDesign</li><li><img src="img/tool-ae.webp" alt="" width="160" height="160">After Effects</li><li><img src="img/tool-pr.webp" alt="" width="160" height="160">Premiere Pro</li></ul></div>
+<div class="mg-heroimg"><img src="img/p/actycrea/hero-v2.webp" alt="Móvil con la home de actycrea.studio sobre bloques de hormigón" width="2576" height="1932" style="object-position: 50% 55%"></div>
 </section>
 <section class="lg-cols" style="padding: clamp(96px, 12vw, 180px) var(--gm) clamp(56px, 7vw, 110px); row-gap: 24px">
 <div style="grid-column: 1 / span 3"><span class="lg-mono" style="color: var(--muted)">[ Actycrea.studio ]</span></div>
 <p style="grid-column: 4 / span 8; margin: 0; font-size: clamp(28px, 3.2vw, 48px); line-height: 1.08; letter-spacing: -0.01em; font-weight: 500">Una web editorial en blanco y negro, con tipografía a toda pantalla y mucho movimiento. La diseñé apoyándome en la IA para explorar y prototipar más rápido, sin perder el criterio de diseño.</p>
 <p style="grid-column: 4 / span 6; margin: 0; font-size: 20px; line-height: 1.45; color: var(--muted)">Los proyectos pasan en un carrusel horizontal, el manifiesto se revela palabra a palabra con el scroll y las cifras del estudio se cuentan solas al entrar en pantalla.</p>
 </section>
-<section style="padding: 0 var(--gm)"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><i></i><i></i><i></i><span>actycrea.studio</span></div><div class="pj-view" style="aspect-ratio: 16 / 10"><video data-pj autoplay muted loop playsinline preload="metadata" poster="img/p/actycrea/studio-poster.jpg" aria-label="Recorrido por la home de actycrea.studio" style="object-fit: cover"><source src="img/p/actycrea/studio.mp4" type="video/mp4"></video></div></div></section>
-<section class="lg-cols" style="padding: var(--gg) var(--gm) 0; row-gap: var(--gg); align-items: start"><div style="grid-column: 1 / span 6"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><i></i><i></i><i></i><span>actycrea.studio</span></div><div class="pj-view" style="aspect-ratio: 16 / 10"><img src="img/p/actycrea/s-manifiesto.webp" alt="Manifiesto: somos un estudio independiente, creativo y tecnológico" loading="lazy" width="2880" height="1800" style="display: block; width: 100%; height: 100%; object-fit: cover"></div></div></div><div style="grid-column: 7 / span 6"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><i></i><i></i><i></i><span>actycrea.studio</span></div><div class="pj-view" style="aspect-ratio: 16 / 10"><img src="img/p/actycrea/s-cifras.webp" alt="Cifras del estudio: 20 años, más de 250 proyectos digitales" loading="lazy" width="2880" height="1800" style="display: block; width: 100%; height: 100%; object-fit: cover"></div></div></div></section>
-<section class="lg-cols" style="padding: var(--gg) var(--gm) 0; row-gap: var(--gg); align-items: start"><div style="grid-column: 1 / -1"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><i></i><i></i><i></i><span>actycrea.studio</span></div><div class="pj-view" style="aspect-ratio: 16 / 10"><img src="img/p/actycrea/s-casos.webp" alt="Casos de éxito de actycrea.studio" loading="lazy" width="2880" height="1800" style="display: block; width: 100%; height: 100%; object-fit: cover"></div></div></div></section>
+<section class="mg-wf ac-wf">
+<div class="mg-wf-pin">
+<div class="mg-wf-head"><div style="display: flex; flex-direction: column; gap: 14px"><span class="lg-mono" style="color: var(--muted)">[ Del wireframe a la web ]</span><h2>Primero la estructura. Después, el movimiento.</h2><span class="wf-figma"><img src="img/figma.webp" alt="" width="133" height="200">Diseñado en Figma</span></div><span class="lg-mono" style="color: var(--muted)">Mueve el ratón · mantén pulsado</span></div>
+<div class="pj-browser"><div class="pj-bar" aria-hidden="true"><i></i><i></i><i></i><span>actycrea.com/studio</span></div><div class="mg-wf-view"><div class="mg-wf-page"><img src="img/p/actycrea/studio-wire-v2.webp" alt="Wireframe de la página Studio de actycrea.com" width="1280" height="4533"></div><div class="mg-wf-lens" aria-hidden="true"><div class="mg-wf-page"><img src="img/p/actycrea/studio-final-v2.webp" alt="Diseño en Figma de la página Studio de actycrea.com" width="1280" height="4533"></div></div><div class="mg-wf-ring" aria-hidden="true"><span>Diseño final</span></div><span class="mg-wf-tag">Wireframe</span></div></div>
+</div>
+</section>
+<section style="padding: 0 var(--gm)"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><i></i><i></i><i></i><span>actycrea.studio</span></div><div class="pj-view" style="aspect-ratio: 1920 / 970"><video data-pj autoplay muted loop playsinline preload="metadata" poster="img/p/actycrea/s-home-poster.jpg" aria-label="Recorrido por la home de actycrea.studio" style="object-fit: cover"><source src="img/p/actycrea/s-home.mp4" type="video/mp4"></video></div></div></section>
+<section class="lg-cols" style="padding: var(--gg) var(--gm) 0; row-gap: var(--gg); align-items: start"><div style="grid-column: 1 / span 6"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><i></i><i></i><i></i><span>actycrea.studio</span></div><div class="pj-view" style="aspect-ratio: 1920 / 970"><video data-pj autoplay muted loop playsinline preload="metadata" poster="img/p/actycrea/s-menu-poster.jpg" aria-label="Apertura del menú a pantalla completa" style="object-fit: cover"><source src="img/p/actycrea/s-menu.mp4" type="video/mp4"></video></div></div></div><div style="grid-column: 7 / span 6"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><i></i><i></i><i></i><span>actycrea.studio</span></div><div class="pj-view" style="aspect-ratio: 1920 / 970"><video data-pj autoplay muted loop playsinline preload="metadata" poster="img/p/actycrea/s-servicios-poster.jpg" aria-label="Página de servicios de actycrea.studio" style="object-fit: cover"><source src="img/p/actycrea/s-servicios.mp4" type="video/mp4"></video></div></div></div></section>
+<section class="lg-cols" style="padding: var(--gg) var(--gm) 0; row-gap: var(--gg); align-items: start"><div style="grid-column: 1 / span 6"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><i></i><i></i><i></i><span>actycrea.studio</span></div><div class="pj-view" style="aspect-ratio: 1920 / 970"><video data-pj autoplay muted loop playsinline preload="metadata" poster="img/p/actycrea/s-proyectos-poster.jpg" aria-label="Listado de proyectos con filtros" style="object-fit: cover"><source src="img/p/actycrea/s-proyectos.mp4" type="video/mp4"></video></div></div></div><div style="grid-column: 7 / span 6"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><i></i><i></i><i></i><span>actycrea.studio</span></div><div class="pj-view" style="aspect-ratio: 1920 / 970"><video data-pj autoplay muted loop playsinline preload="metadata" poster="img/p/actycrea/s-proyecto-poster.jpg" aria-label="Página de un proyecto: Rhett Random" style="object-fit: cover"><source src="img/p/actycrea/s-proyecto.mp4" type="video/mp4"></video></div></div></div></section>
+<section class="lg-cols ac-mob" style="padding: clamp(56px, 7vw, 110px) var(--gm) 0; row-gap: var(--gg); align-items: center"><div class="ac-mob-t"><span class="lg-mono" style="color: var(--muted)">[ Mobile ]</span><p>En el móvil, la misma personalidad: tipografía grande, fotografía del equipo a pantalla completa y un formulario de contacto paso a paso.</p></div><div class="ac-mob-v"><div class="ac-phone"><video data-pj autoplay muted loop playsinline preload="metadata" poster="img/p/actycrea/s-mob-home-poster.jpg" aria-label="Recorrido por la página del estudio en móvil"><source src="img/p/actycrea/s-mob-home.mp4" type="video/mp4"></video></div><div class="ac-phone"><video data-pj autoplay muted loop playsinline preload="metadata" poster="img/p/actycrea/s-mob-contacto-poster.jpg" aria-label="Formulario de contacto en móvil"><source src="img/p/actycrea/s-mob-contacto.mp4" type="video/mp4"></video></div></div></section>
 <section class="lg-cols" style="padding: clamp(96px, 12vw, 180px) var(--gm) clamp(56px, 7vw, 110px); row-gap: 24px">
 <div style="grid-column: 1 / span 3"><span class="lg-mono" style="color: var(--muted)">[ Actycrea.tech ]</span></div>
 <p style="grid-column: 4 / span 8; margin: 0; font-size: clamp(28px, 3.2vw, 48px); line-height: 1.08; letter-spacing: -0.01em; font-weight: 500">La división tecnológica habla a empresas, así que su web es más directa: amarillo lima sobre blanco y negro, titulares condensados y una estructura clara de servicios, producto propio, sectores y casos.</p>
 <p style="grid-column: 4 / span 6; margin: 0; font-size: 20px; line-height: 1.45; color: var(--muted)">Cada bloque se numera y empuja hacia el mismo objetivo: que la empresa cuente su proyecto en el formulario final.</p>
 </section>
-<section style="padding: 0 var(--gm)"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><i></i><i></i><i></i><span>actycrea.tech</span></div><div class="pj-view" style="aspect-ratio: 16 / 10"><video data-pj autoplay muted loop playsinline preload="metadata" poster="img/p/actycrea/tech-poster.jpg" aria-label="Recorrido por la home de actycrea.tech" style="object-fit: cover"><source src="img/p/actycrea/tech.mp4" type="video/mp4"></video></div></div></section>
+<section style="padding: 0 var(--gm)"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><i></i><i></i><i></i><span>actycrea.tech</span></div><div class="pj-view" style="aspect-ratio: 1920 / 978"><video data-pj autoplay muted loop playsinline preload="metadata" poster="img/p/actycrea/t-home-poster.jpg" aria-label="Recorrido por la home y una página de servicio de actycrea.tech" style="object-fit: cover"><source src="img/p/actycrea/t-home.mp4" type="video/mp4"></video></div></div></section>
 <section class="lg-cols" style="padding: var(--gg) var(--gm) 0; row-gap: var(--gg); align-items: start"><div style="grid-column: 1 / -1"><img src="img/p/actycrea/m-tech.webp" alt="Portátil con la home de actycrea.tech" loading="lazy" width="3200" height="1800" style="display: block; width: 100%; height: auto; border-radius: 6px"></div></section>
-<section class="lg-cols" style="padding: var(--gg) var(--gm) 0; row-gap: var(--gg); align-items: start"><div style="grid-column: 1 / span 6"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><i></i><i></i><i></i><span>actycrea.tech</span></div><div class="pj-view" style="aspect-ratio: 16 / 10"><img src="img/p/actycrea/t-servicios.webp" alt="Servicios de actycrea.tech" loading="lazy" width="2880" height="1800" style="display: block; width: 100%; height: 100%; object-fit: cover"></div></div></div><div style="grid-column: 7 / span 6"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><i></i><i></i><i></i><span>actycrea.tech</span></div><div class="pj-view" style="aspect-ratio: 16 / 10"><img src="img/p/actycrea/t-producto.webp" alt="Actyva Center, el producto propio de Actycrea" loading="lazy" width="2880" height="1800" style="display: block; width: 100%; height: 100%; object-fit: cover"></div></div></div></section>
+<section style="padding: var(--gg) var(--gm) 0"><div class="pj-browser"><div class="pj-bar" aria-hidden="true"><i></i><i></i><i></i><span>actycrea.tech</span></div><div class="pj-view" style="aspect-ratio: 1920 / 978"><video data-pj autoplay muted loop playsinline preload="metadata" poster="img/p/actycrea/t-blog-poster.jpg" aria-label="Blog de actycrea.tech y un artículo" style="object-fit: cover"><source src="img/p/actycrea/t-blog.mp4" type="video/mp4"></video></div></div></section>
+<section class="lg-cols" style="padding: clamp(96px, 12vw, 180px) var(--gm) clamp(56px, 7vw, 110px); row-gap: 24px">
+<div style="grid-column: 1 / span 3"><span class="lg-mono" style="color: var(--muted)">[ Showreel 2026 ]</span></div>
+<p style="grid-column: 4 / span 8; margin: 0; font-size: clamp(28px, 3.2vw, 48px); line-height: 1.08; letter-spacing: -0.01em; font-weight: 500">Para celebrar los 20 años del estudio edité el showreel de 2026 a partir de una plantilla de After Effects, adaptándola a la identidad de Actycrea.</p>
+</section>
+<section style="padding: 0 var(--gm); display: flex; flex-direction: column; align-items: flex-start; gap: clamp(24px, 3vw, 40px)"><video data-pj autoplay muted loop playsinline preload="metadata" poster="img/p/actycrea/reel-poster.jpg" aria-label="Fragmento del showreel 2026 de Actycrea" width="1920" height="886" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #000"><source src="img/p/actycrea/reel.mp4" type="video/mp4"></video><a class="lg-btn" href="https://www.youtube.com/watch?v=7DrWhddgj0w" target="_blank" rel="noopener" style="font-size: 19px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; min-height: 44px"><span class="lg-btn-t">Ver el showreel en YouTube</span><span class="lg-btn-ic"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2"></path></svg></span></a></section>
 <section class="lg-cols" style="padding: clamp(96px, 12vw, 180px) var(--gm) clamp(56px, 7vw, 110px); row-gap: 24px">
 <div style="grid-column: 1 / span 3"><span class="lg-mono" style="color: var(--muted)">[ Resultado ]</span></div>
 <p style="grid-column: 4 / span 8; margin: 0; font-size: clamp(28px, 3.2vw, 48px); line-height: 1.08; letter-spacing: -0.01em; font-weight: 500">Dos webs con carácter propio que comparten una misma forma de hacer: diseño cuidado, mucha tecnología y el foco en las personas.</p>
@@ -302,7 +345,7 @@ html,body{overflow-x:clip}
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px var(--gg)" class="lg-fcols">
 <div style="display: flex; flex-direction: column; gap: 14px"><span class="lg-mono" style="color: var(--fmuted)">[ Abierto ]</span><p style="margin: 0; max-width: 320px; font-size: 20px; line-height: 1.45">¿Tienes un proyecto entre manos o una idea a medio cocinar? Escríbeme y lo vemos.</p></div>
 <div style="display: flex; flex-direction: column; gap: 14px"><span class="lg-mono" style="color: var(--fmuted)">[ Contacto ]</span><a class="lg-link" href="mailto:hola@luisgilmartin.com" style="color: var(--ffg); font-size: 20px; justify-self: start; align-self: flex-start">hola@luisgilmartin.com</a></div>
-<div style="display: flex; flex-direction: column; gap: 14px"><span class="lg-mono" style="color: var(--fmuted)">[ Redes ]</span><div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><a class="lg-link" href="#contacto" style="color: var(--ffg); font-size: 17px">Behance</a><a class="lg-link" href="#contacto" style="color: var(--ffg); font-size: 17px">LinkedIn</a><a class="lg-link" href="#contacto" style="color: var(--ffg); font-size: 17px">Instagram</a></div></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><span class="lg-mono" style="color: var(--fmuted)">[ Redes ]</span><div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><a class="lg-link" href="https://www.linkedin.com/in/luis-gil-mart%C3%ADn-96886a187/" target="_blank" rel="noopener" style="color: var(--ffg); font-size: 17px">LinkedIn</a></div></div>
 </div>
 <a class="lg-cta" href="mailto:hola@luisgilmartin.com" aria-label="¿Hablamos?" style="color: var(--ffg); display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; font-weight: 600; font-size: clamp(72px, 17vw, 260px); line-height: 0.8; letter-spacing: -0.07em; border-bottom: 1px solid var(--fline); padding-bottom: 24px">
 <span aria-hidden="true"><span style="display: inline-block; vertical-align: bottom; line-height: 1; padding: 0.04em 0.08em 0.04em 0; margin-right: -0.1em; letter-spacing: 0; position: relative; top: -0.12em">¿</span><span class="lg-roll"><span data-l="H" style="--i: 1">H</span></span><span class="lg-roll"><span data-l="a" style="--i: 2">a</span></span><span class="lg-roll"><span data-l="b" style="--i: 3">b</span></span><span class="lg-roll"><span data-l="l" style="--i: 4">l</span></span><span class="lg-roll"><span data-l="a" style="--i: 5">a</span></span><span class="lg-roll"><span data-l="m" style="--i: 6">m</span></span><span class="lg-roll"><span data-l="o" style="--i: 7">o</span></span><span class="lg-roll"><span data-l="s" style="--i: 8">s</span></span><span class="lg-roll"><span data-l="?" style="--i: 9">?</span></span></span>
@@ -312,7 +355,6 @@ html,body{overflow-x:clip}
 <span>©2026 Luis Gil</span>
 <span>[ Madrid, ES ]</span>
 <a class="lg-link" href="legal.html" style="color: var(--fmuted)">Legal y privacidad</a>
-<a class="lg-link" href="#top" style="color: var(--ffg)">Volver arriba ↑</a>
 </div>
 <p class="lg-mono" style="margin: calc(-1 * clamp(56px, 8vw, 120px) + 14px) 0 0; color: var(--fmuted); line-height: 1.6">La mayoría de proyectos se desarrollaron en Actycrea. Marcas y logotipos propiedad de sus respectivos titulares.</p>
 </footer>
@@ -324,13 +366,13 @@ html,body{overflow-x:clip}
 </div>
 <nav aria-label="Menú móvil" style="margin-top: clamp(40px, 9vh, 88px); display: flex; flex-direction: column">
 <a class="lg-mrow" href="index.html" data-menu-close style="--i: 0; border-top: 1px solid #3A3936"><span class="lg-mlabel">Inicio</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></a>
-<a class="lg-mrow" href="trabajos.html" data-menu-close aria-current="page" style="--i: 1"><span class="lg-mlabel">Trabajos <span class="lg-mono" style="font-size: 11px; color: #9C9A94; vertical-align: 1.6em">(10)</span></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></a>
+<a class="lg-mrow" href="trabajos.html" data-menu-close aria-current="page" style="--i: 1"><span class="lg-mlabel">Trabajos <span class="lg-mono" style="font-size: 11px; color: #9C9A94; vertical-align: 1.6em">(11)</span></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></a>
 <a class="lg-mrow" href="servicios.html" data-menu-close style="--i: 2"><span class="lg-mlabel">Servicios</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></a>
 <a class="lg-mrow" href="sobre-mi.html" data-menu-close style="--i: 3"><span class="lg-mlabel">Sobre mí</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></a>
 </nav>
 <div class="lg-mfoot" style="--i: 4; margin-top: auto; padding-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px var(--gg)">
 <div style="display: flex; flex-direction: column; gap: 10px"><span class="lg-mono" style="color: #9C9A94">[ Contacto ]</span><a href="mailto:hola@luisgilmartin.com" style="color: #F2F1ED; font-size: 18px">hola@luisgilmartin.com</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span class="lg-mono" style="color: #9C9A94">[ Redes ]</span><span style="display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 18px"><a href="#contacto" style="color: #F2F1ED">Behance</a><a href="#contacto" style="color: #F2F1ED">LinkedIn</a><a href="#contacto" style="color: #F2F1ED">Instagram</a></span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="lg-mono" style="color: #9C9A94">[ Redes ]</span><span style="display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 18px"><a href="https://www.linkedin.com/in/luis-gil-mart%C3%ADn-96886a187/" target="_blank" rel="noopener" style="color: #F2F1ED">LinkedIn</a></span></div>
 <a href="#contacto" data-menu-close style="grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; padding-top: 20px; border-top: 1px solid #3A3936; color: #FF4A1C; font-size: 28px; font-weight: 600; line-height: 1">¿Hablamos?<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="2"></path></svg></a>
 </div>
 </div>
@@ -903,6 +945,120 @@ function lgToggleTheme( e ) {
       run( );
     } );
   } );
+} )( );
+</script>
+<script>
+/**
+ * Scroll progress for [data-pjp] blocks: writes --p (0 → 1) as the block travels
+ * from the bottom edge of the viewport to its resting point.
+ */
+( ( ) => {
+  const els = Array.from( document.querySelectorAll( '[data-pjp]' ) );
+  if ( !els.length || window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
+    els.forEach( ( el ) => el.style.setProperty( '--p', '1' ) );
+    return;
+  }
+  let ticking = false;
+  const update = ( ) => {
+    ticking = false;
+    const vh = window.innerHeight;
+    els.forEach( ( el ) => {
+      const r = el.getBoundingClientRect( );
+      const end = parseFloat( el.dataset.pjp ) || 0.25;
+      const p = Math.min( 1, Math.max( 0, ( vh - r.top ) / ( vh * ( 1 - end ) ) ) );
+      el.style.setProperty( '--p', p.toFixed( 4 ) );
+    } );
+  };
+  const onScroll = ( ) => {
+    if ( !ticking ) {
+      ticking = true;
+      window.requestAnimationFrame( update );
+    }
+  };
+  window.addEventListener( 'scroll', onScroll, { passive: true } );
+  window.addEventListener( 'resize', onScroll );
+  update( );
+} )( );
+
+/**
+ * Wireframe viewer: the page inside the browser scrolls with the section, and a
+ * lens that follows the pointer reveals the final design over the wireframe.
+ * Holding the pointer down opens the lens to the whole screen. Without a
+ * pointer the lens drifts on its own so the effect is always visible.
+ */
+( ( ) => {
+  const root = document.querySelector( '.mg-wf' );
+  const view = root && root.querySelector( '.mg-wf-view' );
+  if ( !view ) {
+    return;
+  }
+  const still = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+  const state = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, r: 0, tr: 0, hover: false, hold: false, seen: false, t0: performance.now( ) };
+
+  /**
+   * Base lens radius in px for the current viewer size.
+   *
+   * @returns {number} Radius.
+   */
+  const baseRadius = ( ) => Math.max( 70, view.clientWidth * 0.17 );
+
+  const setSectionProgress = ( ) => {
+    const r = root.getBoundingClientRect( );
+    const span = root.offsetHeight - window.innerHeight;
+    const sp = span > 0 ? Math.min( 1, Math.max( 0, -r.top / span ) ) : 0;
+    root.style.setProperty( '--sp', sp.toFixed( 4 ) );
+    state.seen = r.top < window.innerHeight && r.bottom > 0;
+  };
+
+  view.addEventListener( 'pointermove', ( ev ) => {
+    const b = view.getBoundingClientRect( );
+    state.tx = ( ev.clientX - b.left ) / b.width;
+    state.ty = ( ev.clientY - b.top ) / b.height;
+    state.hover = ev.pointerType === 'mouse' || ev.pointerType === 'pen';
+  } );
+  view.addEventListener( 'pointerleave', ( ) => {
+    state.hover = false;
+    state.hold = false;
+  } );
+  view.addEventListener( 'pointerdown', ( ev ) => {
+    const b = view.getBoundingClientRect( );
+    state.tx = ( ev.clientX - b.left ) / b.width;
+    state.ty = ( ev.clientY - b.top ) / b.height;
+    state.hold = true;
+  } );
+  window.addEventListener( 'pointerup', ( ) => {
+    state.hold = false;
+  } );
+
+  if ( still ) {
+    setSectionProgress( );
+    view.style.setProperty( '--r', baseRadius( ) + 'px' );
+    window.addEventListener( 'scroll', setSectionProgress, { passive: true } );
+    return;
+  }
+
+  const tick = ( now ) => {
+    setSectionProgress( );
+    if ( state.seen ) {
+      const w = view.clientWidth;
+      const h = view.clientHeight;
+      if ( !state.hover && !state.hold ) {
+        const t = ( now - state.t0 ) / 1000;
+        state.tx = 0.5 + Math.sin( t * 0.55 ) * 0.3;
+        state.ty = 0.5 + Math.sin( t * 0.83 + 1 ) * 0.24;
+      }
+      state.tr = state.hold ? Math.hypot( w, h ) : baseRadius( );
+      state.x += ( state.tx - state.x ) * 0.16;
+      state.y += ( state.ty - state.y ) * 0.16;
+      state.r += ( state.tr - state.r ) * ( state.hold ? 0.1 : 0.14 );
+      view.style.setProperty( '--x', ( state.x * w ).toFixed( 1 ) + 'px' );
+      view.style.setProperty( '--y', ( state.y * h ).toFixed( 1 ) + 'px' );
+      view.style.setProperty( '--r', state.r.toFixed( 1 ) + 'px' );
+      view.classList.toggle( 'is-open', state.r > Math.hypot( w, h ) * 0.6 );
+    }
+    window.requestAnimationFrame( tick );
+  };
+  window.requestAnimationFrame( tick );
 } )( );
 </script>
 </body>

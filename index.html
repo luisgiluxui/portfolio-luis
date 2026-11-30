@@ -99,7 +99,7 @@ a{color:#0F0F0F;text-decoration:none}a:hover{color:#5E5C57}
 .lg-cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gg);row-gap:24px}
 .lg-cols > *{min-width:0}
 .lg-nav-pill .lg-link[aria-current="page"]{background:color-mix(in srgb,var(--fg) 10%,transparent)}
-.lg-tag{background:var(--bg);display:inline-flex;align-items:center;min-height:34px;padding:0 14px 4px;border:1px solid color-mix(in srgb,var(--fg) 25%,transparent);border-radius:999px;font-size:17px}
+.lg-tag{display:inline-flex;align-items:center;gap:9px;font-size:17px;line-height:1.3;color:color-mix(in srgb,var(--fg) 72%,transparent)}.lg-tag::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5;transform:translateY(.1em)}*:has(> .lg-tag){column-gap:22px !important;row-gap:8px !important}
 @media (max-width:860px){.lg-cols > *{grid-column:1 / -1 !important}}
 .lg-nav-pill{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:21;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid color-mix(in srgb,var(--fg) 10%,transparent);border-radius:999px;padding:4px}
 .lg-nav-pill .lg-link{color:var(--fg) !important;padding:7px 16px 9px;line-height:1.2;border-radius:999px;transition:background-color .3s ease}
@@ -236,6 +236,10 @@ html,body{overflow-x:clip}
 .lg-main a.lg-link.lg-mono,.lg-root footer .lg-mono a.lg-link{padding-block:14px;margin-block:-14px}
 .lg-main a.lg-link.lg-mono::after,.lg-root footer .lg-mono a.lg-link::after{bottom:11px}
 .lg-grid{display:none !important}
+@media (max-width:640px){.lg-fcols{grid-template-columns:1fr !important;gap:28px !important}.lg-cta{font-size:15vw !important;gap:12px !important}.lg-cta > span{white-space:nowrap}}
+.lg-mfoot{grid-template-columns:auto auto !important;justify-content:space-between}.lg-mfoot a[href^="mailto"],.lg-fcols a[href^="mailto"]{white-space:nowrap}@media (max-width:360px){.lg-mfoot{grid-template-columns:1fr !important}}@media (min-width:641px) and (max-width:980px){.lg-fcols{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.lg-fcols > div:first-child{grid-column:1 / -1}}
+.lg-hint-touch{display:none}@media not ((hover:hover) and (pointer:fine)){.lg-hint-fine{display:none}.lg-hint-touch{display:inline}}
+.lg-card .lg-lens{display:none !important}.lg-card .lg-media img.lg-base,.lg-card:hover .lg-media img.lg-base{filter:none !important}.lg-card:hover .lg-media > div{transform:none !important}.lg-card:hover .lg-media{--s:1.22}.lg-card .lg-media img{transition:transform 1.1s cubic-bezier(.16,1,.3,1),filter .5s ease !important}
 </style>
 
 <div class="lg-root" style="width: 100%; min-height: 100vh; background: var(--bg); color: var(--fg); font-family: 'Darker Grotesque', system-ui, sans-serif; font-size: 18px; position: relative">
@@ -329,7 +333,7 @@ html,body{overflow-x:clip}
 </div>
 </header>
 <nav class="lg-nav lg-nav-pill" aria-label="Principal" style="display: flex; align-items: center; gap: 2px; font-size: 18px; font-weight: 500">
-<a class="lg-link" href="trabajos.html">Trabajos <span class="lg-mono" style="font-size: 11px">(10)</span></a>
+<a class="lg-link" href="trabajos.html">Trabajos <span class="lg-mono" style="font-size: 11px">(11)</span></a>
 <a class="lg-link" href="servicios.html">Servicios</a>
 <a class="lg-link" href="sobre-mi.html">Sobre mí</a>
 </nav>
@@ -338,7 +342,7 @@ html,body{overflow-x:clip}
 <div class="lg-shade" aria-hidden="true" style="opacity: 0"></div>
 <section id="top" style="padding: clamp(40px, 7vw, 110px) var(--gm) 0; margin-top: -74px; padding-top: calc(74px + clamp(40px, 7vw, 110px))">
 <div class="lg-split" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: clamp(24px, 3vw, 40px)">
-<p class="lg-fade" style="margin: 0; max-width: 460px; font-size: clamp(20px, 2vw, 28px); line-height: 1.15; font-weight: 500; letter-spacing: -0.02em; animation-delay: 3.9s">Diseñador web y de marca. Interfaces claras, identidades con carácter y detalles que se notan.</p>
+<p class="lg-fade" style="margin: 0; max-width: 460px; font-size: clamp(20px, 2vw, 28px); line-height: 1.15; font-weight: 500; letter-spacing: -0.02em; animation-delay: 3.9s">Diseñador UX/UI y de marca. Interfaces claras, identidades con carácter y detalles que se notan.</p>
 <div class="lg-fade lg-mono" style="display: flex; gap: 32px; color: var(--muted); animation-delay: 4.05s">
 <span>[ Madrid, ES ]</span>
 </div>
@@ -355,23 +359,25 @@ html,body{overflow-x:clip}
 <div style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/t/mmg.webp?v=2" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ Martin Miller's Gin ]</span></div>
 <div style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/p/montse/card.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ Montse Velando ]</span></div>
 <div style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/prestalight.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ Prestalight ]</span></div>
-<div style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/p/basaltia/card.webp?v=2" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ Basaltia ]</span></div>
+<div style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/p/basaltia/card-fachada.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ Basaltia ]</span></div>
 <div style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/t/minix.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ Minix ]</span></div>
 <div style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/p/actycrea/card.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ Actycrea ]</span></div>
 <div style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/t/zoco2.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ Pacharán Zoco ]</span></div>
 <div style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/p/grenergy/card.webp?v=2" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ Grenergy ]</span></div>
-<div style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/fsnn.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ FSNN ]</span></div>
+<div style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/fsnn.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ FSNN · Novo Nordisk ]</span></div>
 <div style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/nanook.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ Nanook ]</span></div>
+<div style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/p/rpm/card.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ Instituto RP&amp;M ]</span></div>
 <div aria-hidden="true" style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/t/mmg.webp?v=2" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ Martin Miller's Gin ]</span></div>
 <div aria-hidden="true" style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/p/montse/card.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ Montse Velando ]</span></div>
 <div aria-hidden="true" style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/prestalight.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ Prestalight ]</span></div>
-<div aria-hidden="true" style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/p/basaltia/card.webp?v=2" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ Basaltia ]</span></div>
+<div aria-hidden="true" style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/p/basaltia/card-fachada.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ Basaltia ]</span></div>
 <div aria-hidden="true" style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/t/minix.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ Minix ]</span></div>
 <div aria-hidden="true" style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/p/actycrea/card.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ Actycrea ]</span></div>
 <div aria-hidden="true" style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/t/zoco2.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ Pacharán Zoco ]</span></div>
 <div aria-hidden="true" style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/p/grenergy/card.webp?v=2" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ Grenergy ]</span></div>
-<div aria-hidden="true" style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/fsnn.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ FSNN ]</span></div>
+<div aria-hidden="true" style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/fsnn.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ FSNN · Novo Nordisk ]</span></div>
 <div aria-hidden="true" style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/nanook.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ Nanook ]</span></div>
+<div aria-hidden="true" style="width: clamp(240px, 26vw, 380px); aspect-ratio: 4 / 3; background: #CFC8BA; display: flex; align-items: flex-end; padding: 14px; position: relative; overflow: hidden"><img src="img/p/rpm/card.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span class="lg-mono" style="position: relative; color: #FFFFFF; text-shadow: 0 1px 8px rgba(0,0,0,.35)">[ Instituto RP&amp;M ]</span></div>
 </div>
 </section>
 
@@ -383,8 +389,8 @@ html,body{overflow-x:clip}
 
 <section id="trabajos" style="padding: 0 var(--gm) clamp(80px, 10vw, 160px)">
 <div class="lg-split" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: clamp(24px, 3vw, 40px)">
-<div class="lg-sh"><h2 class="lg-sh-t" aria-label="Trabajos"><span aria-hidden="true" class="lg-sh-w"><span class="lg-sh-l"><span data-l="T" style="--i: 0">T</span></span><span class="lg-sh-l"><span data-l="r" style="--i: 1">r</span></span><span class="lg-sh-l"><span data-l="a" style="--i: 2">a</span></span><span class="lg-sh-l"><span data-l="b" style="--i: 3">b</span></span><span class="lg-sh-l"><span data-l="a" style="--i: 4">a</span></span><span class="lg-sh-l"><span data-l="j" style="--i: 5">j</span></span><span class="lg-sh-l"><span data-l="o" style="--i: 6">o</span></span><span class="lg-sh-l"><span data-l="s" style="--i: 7">s</span></span></span><span class="lg-sh-n lg-mono">(10)</span></h2></div>
-<a class="lg-btn" href="trabajos.html" style="font-size: 19px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; min-height: 44px"><span class="lg-btn-t">Ver todos los trabajos</span><span class="lg-mono" style="font-size: 11px">(10)</span><span class="lg-btn-ic"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></span></a>
+<div class="lg-sh"><h2 class="lg-sh-t" aria-label="Trabajos"><span aria-hidden="true" class="lg-sh-w"><span class="lg-sh-l"><span data-l="T" style="--i: 0">T</span></span><span class="lg-sh-l"><span data-l="r" style="--i: 1">r</span></span><span class="lg-sh-l"><span data-l="a" style="--i: 2">a</span></span><span class="lg-sh-l"><span data-l="b" style="--i: 3">b</span></span><span class="lg-sh-l"><span data-l="a" style="--i: 4">a</span></span><span class="lg-sh-l"><span data-l="j" style="--i: 5">j</span></span><span class="lg-sh-l"><span data-l="o" style="--i: 6">o</span></span><span class="lg-sh-l"><span data-l="s" style="--i: 7">s</span></span></span><span class="lg-sh-n lg-mono">(11)</span></h2></div>
+<a class="lg-btn" href="trabajos.html" style="font-size: 19px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; min-height: 44px"><span class="lg-btn-t">Ver todos los trabajos</span><span class="lg-mono" style="font-size: 11px">(11)</span><span class="lg-btn-ic"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></span></a>
 </div>
 <span class="lg-sh-rule" aria-hidden="true" style="margin-top: calc(-1 * clamp(24px, 3vw, 40px) + 14px); margin-bottom: clamp(28px, 3.4vw, 48px)"></span>
 <div class="lg-works" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gg); row-gap: clamp(48px, 6vw, 96px)">
@@ -397,19 +403,11 @@ html,body{overflow-x:clip}
 </div>
 </a>
 
-<a class="lg-card" href="proyecto-nanook.html" style="display: flex; flex-direction: column; gap: 14px">
-<div class="lg-media" style="aspect-ratio: 4 / 3"><div style="width: 100%; height: 100%; background: #D9D4C7"><img class="lg-base" src="img/nanook.jpg" alt="Nanook: web en un móvil sobre arena negra" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block"><span class="lg-lens" aria-hidden="true"><img src="img/nanook.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block"></span></div></div>
+<a class="lg-card" href="proyecto-montse.html" style="display: flex; flex-direction: column; gap: 14px">
+<div class="lg-media" style="aspect-ratio: 4 / 3"><div style="width: 100%; height: 100%; background: #D9D4C7"><img class="lg-base" src="img/p/montse/card.webp" alt="Montse Velando: carteles Observar, Sentir, Enfocar" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block"><span class="lg-lens" aria-hidden="true"><img src="img/p/montse/card.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block"></span></div></div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
-<span style="font-size: clamp(20px, 1.8vw, 26px); font-weight: 600; letter-spacing: -0.025em">Nanook</span>
-<span style="display: inline-flex; align-items: center; gap: 10px; font-size: 18px; color: var(--muted)">Restyling web <svg class="lg-arrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="var(--fg)" stroke-width="2"></path></svg></span>
-</div>
-</a>
-
-<a class="lg-card" href="proyecto-prestalight.html" style="display: flex; flex-direction: column; gap: 14px">
-<div class="lg-media" style="aspect-ratio: 4 / 3"><div style="width: 100%; height: 100%; background: #CFC8BA"><img class="lg-base" src="img/prestalight.jpg" alt="Prestalight: logotipo rotulado en el escaparate de una oficina" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block"><span class="lg-lens" aria-hidden="true"><img src="img/prestalight.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block"></span></div></div>
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
-<span style="font-size: clamp(20px, 1.8vw, 26px); font-weight: 600; letter-spacing: -0.025em">Prestalight</span>
-<span style="display: inline-flex; align-items: center; gap: 10px; font-size: 18px; color: var(--muted)">Branding <svg class="lg-arrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="var(--fg)" stroke-width="2"></path></svg></span>
+<span style="font-size: clamp(20px, 1.8vw, 26px); font-weight: 600; letter-spacing: -0.025em">Montse Velando</span>
+<span style="display: inline-flex; align-items: center; gap: 10px; font-size: 18px; color: var(--muted)">Branding y web <svg class="lg-arrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="var(--fg)" stroke-width="2"></path></svg></span>
 </div>
 </a>
 
@@ -418,6 +416,14 @@ html,body{overflow-x:clip}
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
 <span style="font-size: clamp(20px, 1.8vw, 26px); font-weight: 600; letter-spacing: -0.025em">Pacharán Zoco</span>
 <span style="display: inline-flex; align-items: center; gap: 10px; font-size: 18px; color: var(--muted)">Diseño web <svg class="lg-arrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="var(--fg)" stroke-width="2"></path></svg></span>
+</div>
+</a>
+
+<a class="lg-card" href="proyecto-actycrea.html" style="display: flex; flex-direction: column; gap: 14px">
+<div class="lg-media" style="aspect-ratio: 4 / 3"><div style="width: 100%; height: 100%; background: #D9D4C7"><img class="lg-base" src="img/p/actycrea/card.webp" alt="Actycrea: home de actycrea.studio en un portátil" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block"><span class="lg-lens" aria-hidden="true"><img src="img/p/actycrea/card.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block"></span></div></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
+<span style="font-size: clamp(20px, 1.8vw, 26px); font-weight: 600; letter-spacing: -0.025em">Actycrea</span>
+<span style="display: inline-flex; align-items: center; gap: 10px; font-size: 18px; color: var(--muted)">Webs corporativas <svg class="lg-arrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="var(--fg)" stroke-width="2"></path></svg></span>
 </div>
 </a>
 
@@ -447,7 +453,7 @@ html,body{overflow-x:clip}
 </section>
 <section class="lg-play" aria-label="Frase final" style="padding: clamp(40px, 6vw, 96px) var(--gm) clamp(220px, 26vw, 380px); display: flex; flex-direction: column; align-items: center; gap: clamp(24px, 3vw, 40px); text-align: center">
 <p aria-label="De lejos, una idea. De cerca, un proyecto." style="margin: 0; max-width: 100%; font-size: clamp(44px, 7.5vw, 140px); line-height: 1; letter-spacing: -0.01em; font-weight: 500; text-wrap: balance"><span aria-hidden="true"><span style="display: block"><span class="lg-pw"><span class="lg-pl">D</span><span class="lg-pl">e</span></span> <span class="lg-pw"><span class="lg-pl">l</span><span class="lg-pl">e</span><span class="lg-pl">j</span><span class="lg-pl">o</span><span class="lg-pl">s</span><span class="lg-pl">,</span></span> <span class="lg-pw"><span class="lg-pl">u</span><span class="lg-pl">n</span><span class="lg-pl">a</span></span> <span class="lg-pw"><span class="lg-pl">i</span><span class="lg-pl">d</span><span class="lg-pl">e</span><span class="lg-pl">a</span><span class="lg-pl">.</span></span></span><span style="display: block"><span class="lg-pw"><span class="lg-pl">D</span><span class="lg-pl">e</span></span> <span class="lg-pw"><span class="lg-pl">c</span><span class="lg-pl">e</span><span class="lg-pl">r</span><span class="lg-pl">c</span><span class="lg-pl">a</span><span class="lg-pl">,</span></span> <span class="lg-pw"><span class="lg-pl">u</span><span class="lg-pl">n</span></span> <span class="lg-pw"><span class="lg-pl">p</span><span class="lg-pl">r</span><span class="lg-pl">o</span><span class="lg-pl">y</span><span class="lg-pl">e</span><span class="lg-pl">c</span><span class="lg-pl">t</span><span class="lg-pl">o</span><span class="lg-pl">.</span></span></span></span></p>
-<span class="lg-mono" style="color: var(--muted)">[ Pasa el ratón para enfocar ]</span>
+<span class="lg-mono" style="color: var(--muted)"><span class="lg-hint-fine">[ Pasa el ratón para enfocar ]</span><span class="lg-hint-touch">[ Desliza o toca para enfocar ]</span></span>
 </section>
 
 
@@ -458,7 +464,7 @@ html,body{overflow-x:clip}
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px var(--gg)" class="lg-fcols">
 <div style="display: flex; flex-direction: column; gap: 14px"><span class="lg-mono" style="color: var(--fmuted)">[ Abierto ]</span><p style="margin: 0; max-width: 320px; font-size: 20px; line-height: 1.45">¿Tienes un proyecto entre manos o una idea a medio cocinar? Escríbeme y lo vemos.</p></div>
 <div style="display: flex; flex-direction: column; gap: 14px"><span class="lg-mono" style="color: var(--fmuted)">[ Contacto ]</span><a class="lg-link" href="mailto:hola@luisgilmartin.com" style="color: var(--ffg); font-size: 20px; justify-self: start; align-self: flex-start">hola@luisgilmartin.com</a></div>
-<div style="display: flex; flex-direction: column; gap: 14px"><span class="lg-mono" style="color: var(--fmuted)">[ Redes ]</span><div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><a class="lg-link" href="#contacto" style="color: var(--ffg); font-size: 17px">Behance</a><a class="lg-link" href="#contacto" style="color: var(--ffg); font-size: 17px">LinkedIn</a><a class="lg-link" href="#contacto" style="color: var(--ffg); font-size: 17px">Instagram</a></div></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><span class="lg-mono" style="color: var(--fmuted)">[ Redes ]</span><div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><a class="lg-link" href="https://www.linkedin.com/in/luis-gil-mart%C3%ADn-96886a187/" target="_blank" rel="noopener" style="color: var(--ffg); font-size: 17px">LinkedIn</a></div></div>
 </div>
 <a class="lg-cta" href="mailto:hola@luisgilmartin.com" aria-label="¿Hablamos?" style="color: var(--ffg); display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; font-weight: 600; font-size: clamp(72px, 17vw, 260px); line-height: 0.8; letter-spacing: -0.07em; border-bottom: 1px solid var(--fline); padding-bottom: 24px">
 <span aria-hidden="true"><span style="display: inline-block; vertical-align: bottom; line-height: 1; padding: 0.04em 0.08em 0.04em 0; margin-right: -0.1em; letter-spacing: 0; position: relative; top: -0.12em">¿</span><span class="lg-roll"><span data-l="H" style="--i: 1">H</span></span><span class="lg-roll"><span data-l="a" style="--i: 2">a</span></span><span class="lg-roll"><span data-l="b" style="--i: 3">b</span></span><span class="lg-roll"><span data-l="l" style="--i: 4">l</span></span><span class="lg-roll"><span data-l="a" style="--i: 5">a</span></span><span class="lg-roll"><span data-l="m" style="--i: 6">m</span></span><span class="lg-roll"><span data-l="o" style="--i: 7">o</span></span><span class="lg-roll"><span data-l="s" style="--i: 8">s</span></span><span class="lg-roll"><span data-l="?" style="--i: 9">?</span></span></span>
@@ -468,7 +474,6 @@ html,body{overflow-x:clip}
 <span>©2026 Luis Gil</span>
 <span>[ Madrid, ES ]</span>
 <a class="lg-link" href="legal.html" style="color: var(--fmuted)">Legal y privacidad</a>
-<a class="lg-link" href="#top" style="color: var(--ffg)">Volver arriba ↑</a>
 </div>
 <p class="lg-mono" style="margin: calc(-1 * clamp(56px, 8vw, 120px) + 14px) 0 0; color: var(--fmuted); line-height: 1.6">La mayoría de proyectos se desarrollaron en Actycrea. Marcas y logotipos propiedad de sus respectivos titulares.</p>
 </footer>
@@ -480,13 +485,13 @@ html,body{overflow-x:clip}
 </div>
 <nav aria-label="Menú móvil" style="margin-top: clamp(40px, 9vh, 88px); display: flex; flex-direction: column">
 <a class="lg-mrow" href="#top" data-menu-close aria-current="page" style="--i: 0; border-top: 1px solid #3A3936"><span class="lg-mlabel">Inicio</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></a>
-<a class="lg-mrow" href="trabajos.html" data-menu-close style="--i: 1"><span class="lg-mlabel">Trabajos <span class="lg-mono" style="font-size: 11px; color: #9C9A94; vertical-align: 1.6em">(10)</span></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></a>
+<a class="lg-mrow" href="trabajos.html" data-menu-close style="--i: 1"><span class="lg-mlabel">Trabajos <span class="lg-mono" style="font-size: 11px; color: #9C9A94; vertical-align: 1.6em">(11)</span></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></a>
 <a class="lg-mrow" href="servicios.html" data-menu-close style="--i: 2"><span class="lg-mlabel">Servicios</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></a>
 <a class="lg-mrow" href="sobre-mi.html" data-menu-close style="--i: 3"><span class="lg-mlabel">Sobre mí</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></a>
 </nav>
 <div class="lg-mfoot" style="--i: 4; margin-top: auto; padding-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px var(--gg)">
 <div style="display: flex; flex-direction: column; gap: 10px"><span class="lg-mono" style="color: #9C9A94">[ Contacto ]</span><a href="mailto:hola@luisgilmartin.com" style="color: #F2F1ED; font-size: 18px">hola@luisgilmartin.com</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span class="lg-mono" style="color: #9C9A94">[ Redes ]</span><span style="display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 18px"><a href="#contacto" style="color: #F2F1ED">Behance</a><a href="#contacto" style="color: #F2F1ED">LinkedIn</a><a href="#contacto" style="color: #F2F1ED">Instagram</a></span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="lg-mono" style="color: #9C9A94">[ Redes ]</span><span style="display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 18px"><a href="https://www.linkedin.com/in/luis-gil-mart%C3%ADn-96886a187/" target="_blank" rel="noopener" style="color: #F2F1ED">LinkedIn</a></span></div>
 <a href="#contacto" data-menu-close style="grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; padding-top: 20px; border-top: 1px solid #3A3936; color: #FF4A1C; font-size: 28px; font-weight: 600; line-height: 1">¿Hablamos?<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="2"></path></svg></a>
 </div>
 </div>
@@ -777,10 +782,12 @@ function lgToggleTheme( e ) {
    */
   const play = document.querySelector( '.lg-play' );
   const playLetters = play ? Array.from( play.querySelectorAll( '.lg-pl' ) ) : [ ];
-  if ( playLetters.length && window.matchMedia( '(hover: hover) and (pointer: fine)' ).matches && !window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
+  if ( playLetters.length && !window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
+    const fine = window.matchMedia( '(hover: hover) and (pointer: fine)' ).matches;
     const blurs = playLetters.map( ( ) => 1 );
     let px = -9999;
     let py = -9999;
+    let touching = false;
     play.addEventListener( 'pointermove', ( e ) => {
       px = e.clientX;
       py = e.clientY;
@@ -789,9 +796,30 @@ function lgToggleTheme( e ) {
       px = -9999;
       py = -9999;
     } );
+    if ( !fine ) {
+      // Touch: the focus follows the finger, and otherwise reads the phrase as it scrolls through the screen.
+      const touch = ( e ) => {
+        touching = true;
+        px = e.touches[ 0 ].clientX;
+        py = e.touches[ 0 ].clientY;
+      };
+      play.addEventListener( 'touchstart', touch, { passive: true } );
+      play.addEventListener( 'touchmove', touch, { passive: true } );
+      play.addEventListener( 'touchend', ( ) => {
+        touching = false;
+      }, { passive: true } );
+    }
     const step = ( ) => {
       const box = play.getBoundingClientRect( );
       if ( box.bottom > 0 && box.top < window.innerHeight ) {
+        if ( !fine && !touching ) {
+          const vh = window.innerHeight;
+          const p = Math.max( 0, Math.min( 1, ( vh * 0.85 - box.top ) / ( vh * 0.85 ) ) );
+          const k = Math.min( playLetters.length - 1, Math.floor( p * playLetters.length ) );
+          const lr = playLetters[ k ].getBoundingClientRect( );
+          px = lr.left + lr.width / 2;
+          py = lr.top + lr.height / 2;
+        }
         const size = parseFloat( getComputedStyle( playLetters[ 0 ] ).fontSize );
         const inner = size * 1.1;
         playLetters.forEach( ( el, i ) => {
@@ -1101,5 +1129,50 @@ function lgToggleTheme( e ) {
   } );
 } )( );
 </script>
+
+
+<style>
+/* Project cards: the orange cursor itself grows into a "Ver proyecto" circle over a project image, so it never jumps between cards. */
+.lg-card .lg-media > div::after{content:"";position:absolute;inset:0;background:rgba(15,15,15,0);transition:background-color .5s ease;pointer-events:none;z-index:1}
+.lg-card h2,.lg-card > div > span:first-child{background:linear-gradient(currentColor,currentColor) left 100% / 0 1px no-repeat;transition:background-size .5s cubic-bezier(.2,.8,.2,1);padding-bottom:2px}
+.lg-cursor{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.lg-cursor-l{display:flex;flex-direction:column;align-items:center;gap:4px;color:#FFFFFF;font-family:'Inter Tight',system-ui,sans-serif;font-size:14px;font-weight:400;letter-spacing:.01em;line-height:1.1;text-align:center;white-space:nowrap;opacity:0;transform:scale(.6);transition:opacity .25s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.lg-cursor.is-card{width:112px;height:112px;margin:-56px 0 0 -56px;opacity:1}
+.lg-cursor.is-card .lg-cursor-l{opacity:1;transform:none;transition-delay:.08s}
+@media (hover:hover) and (pointer:fine){
+.lg-card:hover .lg-media > div::after{background:rgba(15,15,15,.18)}
+.lg-card:hover h2,.lg-card:hover > div > span:first-child{background-size:100% 1px}
+}
+</style>
+<script>
+/**
+ * Project cards: tells the cursor when it is over a project image.
+ */
+( ( ) => {
+  const cursor = document.querySelector( '.lg-cursor' );
+  if ( !cursor || !window.matchMedia( '(hover: hover) and (pointer: fine)' ).matches ) {
+    return;
+  }
+  const label = document.createElement( 'span' );
+  label.className = 'lg-cursor-l';
+  label.innerHTML = '<span>Ver<br>proyecto</span><svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg>';
+  cursor.appendChild( label );
+  let off = 0;
+  window.addEventListener( 'mousemove', ( e ) => {
+    if ( e.target.closest( 'a.lg-card .lg-media' ) ) {
+      window.clearTimeout( off );
+      off = 0;
+      cursor.classList.add( 'is-card' );
+    } else if ( cursor.classList.contains( 'is-card' ) && !off ) {
+      // short grace so crossing the gap between two cards does not collapse the circle
+      off = window.setTimeout( ( ) => {
+        cursor.classList.remove( 'is-card' );
+        off = 0;
+      }, 180 );
+    }
+  }, { passive: true } );
+} )( );
+</script>
+
 
 </body></html>

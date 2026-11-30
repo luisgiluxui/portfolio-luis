@@ -120,7 +120,7 @@ a{color:#0F0F0F;text-decoration:none}a:hover{color:#5E5C57}
 .lg-cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gg);row-gap:24px}
 .lg-cols > *{min-width:0}
 .lg-nav-pill .lg-link[aria-current="page"]{background:color-mix(in srgb,var(--fg) 10%,transparent)}
-.lg-tag{background:var(--bg);display:inline-flex;align-items:center;min-height:34px;padding:0 14px 4px;border:1px solid color-mix(in srgb,var(--fg) 25%,transparent);border-radius:999px;font-size:17px}
+.lg-tag{display:inline-flex;align-items:center;gap:9px;font-size:17px;line-height:1.3;color:color-mix(in srgb,var(--fg) 72%,transparent)}.lg-tag::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5;transform:translateY(.1em)}*:has(> .lg-tag){column-gap:22px !important;row-gap:8px !important}
 @media (max-width:860px){.lg-cols > *{grid-column:1 / -1 !important}}
 .lg-nav-pill{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:21;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid color-mix(in srgb,var(--fg) 10%,transparent);border-radius:999px;padding:4px}
 .lg-nav-pill .lg-link{color:var(--fg) !important;padding:7px 16px 9px;line-height:1.2;border-radius:999px;transition:background-color .3s ease}
@@ -234,7 +234,7 @@ html,body{overflow-x:clip}
 .pl-ct{display:flex;align-items:stretch;gap:clamp(32px,4vw,72px);min-width:0}
 .pl-cw{display:grid;grid-template-columns:1fr 1fr;gap:var(--gg);flex:1 1 0;min-width:0;max-width:520px}
 .pl-cw .pl-sw-main{min-height:clamp(260px,26vw,380px) !important}
-.fs-tipo{flex:0 1 460px;min-width:0;width:100%;height:auto;display:block}
+.fs-tipo{flex:0 1 460px;min-width:0;width:100%;height:auto;display:block}.fs-tipo{align-self:flex-start;height:auto !important}@media (max-width:1200px){.fs-tipo{flex:none}}
 @media (max-width:1200px){.pl-ct{flex-direction:column;align-items:flex-start}.pl-cw{width:100%;max-width:620px;flex:none}.fs-tipo{max-width:460px}}
 .bx{--bxbg:var(--bg);background:var(--bxbg);border-radius:8px;padding:clamp(28px,5vw,80px);display:flex;align-items:center;justify-content:center;height:100%;box-sizing:border-box}
 .lg-dark .bx{--bxbg:var(--bg)}
@@ -245,6 +245,8 @@ html,body{overflow-x:clip}
 .pj-tools ul{display:flex;gap:10px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
 .pj-tools li{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);font-size:15px;font-weight:500}
 .pj-tools li img{display:block;width:26px;height:26px;object-fit:contain;border-radius:6px}
+@media (max-width:640px){.lg-fcols{grid-template-columns:1fr !important;gap:28px !important}.lg-cta{font-size:15vw !important;gap:12px !important}.lg-cta > span{white-space:nowrap}}
+.lg-mfoot{grid-template-columns:auto auto !important;justify-content:space-between}.lg-mfoot a[href^="mailto"],.lg-fcols a[href^="mailto"]{white-space:nowrap}@media (max-width:360px){.lg-mfoot{grid-template-columns:1fr !important}}@media (min-width:641px) and (max-width:980px){.lg-fcols{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.lg-fcols > div:first-child{grid-column:1 / -1}}
 </style>
 </head>
 <body>
@@ -271,7 +273,7 @@ html,body{overflow-x:clip}
 </div>
 </header>
 <nav class="lg-nav lg-nav-pill" aria-label="Principal" style="display: flex; align-items: center; gap: 2px; font-size: 18px; font-weight: 500">
-<a class="lg-link" aria-current="page" href="trabajos.html">Trabajos <span class="lg-mono" style="font-size: 11px">(10)</span></a>
+<a class="lg-link" aria-current="page" href="trabajos.html">Trabajos <span class="lg-mono" style="font-size: 11px">(11)</span></a>
 <a class="lg-link" href="servicios.html">Servicios</a>
 <a class="lg-link" href="sobre-mi.html">Sobre mí</a>
 </nav>
@@ -322,19 +324,19 @@ html,body{overflow-x:clip}
 <div style="grid-column: 1 / span 3"><span class="lg-mono" style="color: var(--muted)">[ Sistema ]</span></div>
 <p style="grid-column: 4 / span 8; margin: 0; font-size: clamp(28px, 3.2vw, 48px); line-height: 1.08; letter-spacing: -0.01em; font-weight: 500">Un manual de marca recoge tipografía, color y usos, y lo lleva a cada pieza: tarjetas, sobres, cartas y chapas.</p>
 </section>
-<section class="lg-cols" style="padding: var(--gg) var(--gm) 0; row-gap: var(--gg)"><div style="grid-column: span 6"><div class="pj-media" style="aspect-ratio: 16 / 9;"><img src="img/p/fsnn/brandbook.webp" alt="Manual de marca abierto en la sección de tipografía" loading="lazy" style="object-fit: cover; object-position: center"></div></div><div style="grid-column: span 6"><div class="pj-media" style="aspect-ratio: 16 / 9;"><img src="img/p/fsnn/mockups.webp" alt="Chapas y papelería de la Fundación" loading="lazy" style="object-fit: cover; object-position: center"></div></div></section>
-<section style="padding: clamp(56px, 7vw, 110px) var(--gm) 0"><div class="pj-media" style="aspect-ratio: 1920 / 783;"><img src="img/p/fsnn/tarjetas.webp?v=2" alt="Tarjetas de visita en azul y blanco" loading="lazy" style="object-fit: cover; object-position: center"></div></section>
+<section class="lg-cols" style="padding: var(--gg) var(--gm) 0; row-gap: var(--gg)"><div style="grid-column: span 6"><div class="pj-media" style="aspect-ratio: 16 / 9;"><img src="img/p/fsnn/brandbook.webp" alt="Manual de marca abierto en la sección de tipografía" loading="lazy" style="object-fit: cover; object-position: center"></div></div><div style="grid-column: span 6"><div class="pj-media" style="aspect-ratio: 16 / 9;"><img src="img/p/fsnn/b/m-tarjetas-claro-z.webp" alt="Tarjetas de visita en azul claro con tarjetero de piel" loading="lazy" style="object-fit: cover; object-position: center"></div></div></section>
+<section class="lg-cols" style="padding: var(--gg) var(--gm) 0; row-gap: var(--gg)"><div style="grid-column: span 6"><div class="pj-media" style="aspect-ratio: 1 / 1;"><img src="img/p/fsnn/b/m-pin-z.webp" alt="Chapas con el símbolo de la Fundación en blanco y azul" loading="lazy" style="object-fit: cover; object-position: center"></div></div><div style="grid-column: span 6"><div class="pj-media" style="aspect-ratio: 1 / 1;"><img src="img/p/fsnn/b/m-sobres-z.webp" alt="Sobres y carta con la papelería de la Fundación" loading="lazy" style="object-fit: cover; object-position: center"></div></div></section>
+<section style="padding: var(--gg) var(--gm) 0"><div class="pj-media" style="aspect-ratio: 1920 / 783;"><img src="img/p/fsnn/tarjetas.webp?v=3" alt="Tarjetas de visita en azul y blanco" loading="lazy" style="object-fit: cover; object-position: center"></div></section>
 <section class="lg-cols" style="padding: clamp(96px, 12vw, 180px) var(--gm) clamp(56px, 7vw, 110px); row-gap: 24px">
 <div style="grid-column: 1 / span 3"><span class="lg-mono" style="color: var(--muted)">[ Aplicaciones ]</span></div>
-<p style="grid-column: 4 / span 8; margin: 0; font-size: clamp(28px, 3.2vw, 48px); line-height: 1.08; letter-spacing: -0.01em; font-weight: 500">La marca se pone a prueba fuera del manual: en la sede, en los eventos, en redes y en el día a día.</p>
+<p style="grid-column: 4 / span 8; margin: 0; font-size: clamp(28px, 3.2vw, 48px); line-height: 1.08; letter-spacing: -0.01em; font-weight: 500">La marca se pone a prueba fuera del manual: en la sede, en los eventos y en el día a día.</p>
 </section>
-<section class="lg-cols" style="padding: 0 var(--gm) 0; row-gap: var(--gg); align-items: start"><div style="grid-column: 1 / span 6"><img src="img/p/fsnn/b/m-tote.webp?v=2" alt="Bolsa de tela azul con el logotipo en blanco" loading="lazy" width="1800" height="2234" style="display: block; width: 100%; height: auto; border-radius: 6px"></div><div style="grid-column: 7 / span 6"><img src="img/p/fsnn/b/m-phone-v.webp" alt="Perfil de Instagram de la Fundación en un móvil" loading="lazy" width="1450" height="1800" style="display: block; width: 100%; height: auto; border-radius: 6px"></div></section>
+<section class="lg-cols" style="padding: 0 var(--gm) 0; row-gap: var(--gg); align-items: start"><div style="grid-column: 1 / span 6"><img src="img/p/fsnn/b/m-tote.webp?v=2" alt="Bolsa de tela azul con el logotipo en blanco" loading="lazy" width="1800" height="2234" style="display: block; width: 100%; height: auto; border-radius: 6px"></div><div style="grid-column: 7 / span 6"><img src="img/p/fsnn/b/m-tote-natural-v.webp" alt="Bolsa de algodón natural con el logotipo y los semicírculos de la marca" loading="lazy" width="1450" height="1799" style="display: block; width: 100%; height: auto; border-radius: 6px"></div></section>
 <section class="lg-cols" style="padding: clamp(96px, 12vw, 180px) var(--gm) clamp(56px, 7vw, 110px); row-gap: 24px">
 <div style="grid-column: 1 / span 3"><span class="lg-mono" style="color: var(--muted)">[ Campaña ]</span></div>
 <p style="grid-column: 4 / span 8; margin: 0; font-size: clamp(28px, 3.2vw, 48px); line-height: 1.08; letter-spacing: -0.01em; font-weight: 500">La identidad salta a la calle con una campaña de mupis: un color y un símbolo para cada patología, mensajes optimistas y el semicírculo enmarcando cada fotografía.</p>
 </section>
 <section class="lg-cols" style="padding: var(--gg) var(--gm) 0; row-gap: var(--gg)"><div style="grid-column: 1 / -1"><div style="border-radius: 6px; overflow: hidden; aspect-ratio: 3 / 2; background: #0F0F0F"><video data-pj autoplay muted loop playsinline preload="metadata" poster="img/p/fsnn/b/mupis-poster.jpg?v=3" aria-label="Mupi de la campaña alternando los carteles de las cinco patologías" style="display: block; width: 100%; height: 100%; object-fit: cover"><source src="img/p/fsnn/b/mupis.mp4?v=3" type="video/mp4"></video></div></div></section>
-<section class="lg-cols" style="padding: var(--gg) var(--gm) 0; row-gap: var(--gg)"><div style="grid-column: 1 / -1"><img src="img/p/fsnn/b/m-sala.webp?v=2" alt="Sala de reuniones de la Fundación con el logotipo en la pared" loading="lazy" width="3200" height="1800" style="display: block; width: 100%; height: auto; border-radius: 6px"></div></section>
 <section class="lg-cols" style="padding: clamp(96px, 12vw, 180px) var(--gm) clamp(56px, 7vw, 110px); row-gap: 24px">
 <div style="grid-column: 1 / span 3"><span class="lg-mono" style="color: var(--muted)">[ Resultado ]</span></div>
 <p style="grid-column: 4 / span 8; margin: 0; font-size: clamp(28px, 3.2vw, 48px); line-height: 1.08; letter-spacing: -0.01em; font-weight: 500">Una marca cercana y fácil de reconocer, con un sistema claro que la Fundación puede aplicar en cualquier soporte.</p>
@@ -353,7 +355,7 @@ html,body{overflow-x:clip}
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px var(--gg)" class="lg-fcols">
 <div style="display: flex; flex-direction: column; gap: 14px"><span class="lg-mono" style="color: var(--fmuted)">[ Abierto ]</span><p style="margin: 0; max-width: 320px; font-size: 20px; line-height: 1.45">¿Tienes un proyecto entre manos o una idea a medio cocinar? Escríbeme y lo vemos.</p></div>
 <div style="display: flex; flex-direction: column; gap: 14px"><span class="lg-mono" style="color: var(--fmuted)">[ Contacto ]</span><a class="lg-link" href="mailto:hola@luisgilmartin.com" style="color: var(--ffg); font-size: 20px; justify-self: start; align-self: flex-start">hola@luisgilmartin.com</a></div>
-<div style="display: flex; flex-direction: column; gap: 14px"><span class="lg-mono" style="color: var(--fmuted)">[ Redes ]</span><div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><a class="lg-link" href="#contacto" style="color: var(--ffg); font-size: 17px">Behance</a><a class="lg-link" href="#contacto" style="color: var(--ffg); font-size: 17px">LinkedIn</a><a class="lg-link" href="#contacto" style="color: var(--ffg); font-size: 17px">Instagram</a></div></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><span class="lg-mono" style="color: var(--fmuted)">[ Redes ]</span><div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><a class="lg-link" href="https://www.linkedin.com/in/luis-gil-mart%C3%ADn-96886a187/" target="_blank" rel="noopener" style="color: var(--ffg); font-size: 17px">LinkedIn</a></div></div>
 </div>
 <a class="lg-cta" href="mailto:hola@luisgilmartin.com" aria-label="¿Hablamos?" style="color: var(--ffg); display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; font-weight: 600; font-size: clamp(72px, 17vw, 260px); line-height: 0.8; letter-spacing: -0.07em; border-bottom: 1px solid var(--fline); padding-bottom: 24px">
 <span aria-hidden="true"><span style="display: inline-block; vertical-align: bottom; line-height: 1; padding: 0.04em 0.08em 0.04em 0; margin-right: -0.1em; letter-spacing: 0; position: relative; top: -0.12em">¿</span><span class="lg-roll"><span data-l="H" style="--i: 1">H</span></span><span class="lg-roll"><span data-l="a" style="--i: 2">a</span></span><span class="lg-roll"><span data-l="b" style="--i: 3">b</span></span><span class="lg-roll"><span data-l="l" style="--i: 4">l</span></span><span class="lg-roll"><span data-l="a" style="--i: 5">a</span></span><span class="lg-roll"><span data-l="m" style="--i: 6">m</span></span><span class="lg-roll"><span data-l="o" style="--i: 7">o</span></span><span class="lg-roll"><span data-l="s" style="--i: 8">s</span></span><span class="lg-roll"><span data-l="?" style="--i: 9">?</span></span></span>
@@ -363,7 +365,6 @@ html,body{overflow-x:clip}
 <span>©2026 Luis Gil</span>
 <span>[ Madrid, ES ]</span>
 <a class="lg-link" href="legal.html" style="color: var(--fmuted)">Legal y privacidad</a>
-<a class="lg-link" href="#top" style="color: var(--ffg)">Volver arriba ↑</a>
 </div>
 <p class="lg-mono" style="margin: calc(-1 * clamp(56px, 8vw, 120px) + 14px) 0 0; color: var(--fmuted); line-height: 1.6">La mayoría de proyectos se desarrollaron en Actycrea. Marcas y logotipos propiedad de sus respectivos titulares.</p>
 </footer>
@@ -375,13 +376,13 @@ html,body{overflow-x:clip}
 </div>
 <nav aria-label="Menú móvil" style="margin-top: clamp(40px, 9vh, 88px); display: flex; flex-direction: column">
 <a class="lg-mrow" href="index.html" data-menu-close style="--i: 0; border-top: 1px solid #3A3936"><span class="lg-mlabel">Inicio</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></a>
-<a class="lg-mrow" href="trabajos.html" data-menu-close aria-current="page" style="--i: 1"><span class="lg-mlabel">Trabajos <span class="lg-mono" style="font-size: 11px; color: #9C9A94; vertical-align: 1.6em">(10)</span></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></a>
+<a class="lg-mrow" href="trabajos.html" data-menu-close aria-current="page" style="--i: 1"><span class="lg-mlabel">Trabajos <span class="lg-mono" style="font-size: 11px; color: #9C9A94; vertical-align: 1.6em">(11)</span></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></a>
 <a class="lg-mrow" href="servicios.html" data-menu-close style="--i: 2"><span class="lg-mlabel">Servicios</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></a>
 <a class="lg-mrow" href="sobre-mi.html" data-menu-close style="--i: 3"><span class="lg-mlabel">Sobre mí</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></a>
 </nav>
 <div class="lg-mfoot" style="--i: 4; margin-top: auto; padding-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px var(--gg)">
 <div style="display: flex; flex-direction: column; gap: 10px"><span class="lg-mono" style="color: #9C9A94">[ Contacto ]</span><a href="mailto:hola@luisgilmartin.com" style="color: #F2F1ED; font-size: 18px">hola@luisgilmartin.com</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span class="lg-mono" style="color: #9C9A94">[ Redes ]</span><span style="display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 18px"><a href="#contacto" style="color: #F2F1ED">Behance</a><a href="#contacto" style="color: #F2F1ED">LinkedIn</a><a href="#contacto" style="color: #F2F1ED">Instagram</a></span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="lg-mono" style="color: #9C9A94">[ Redes ]</span><span style="display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 18px"><a href="https://www.linkedin.com/in/luis-gil-mart%C3%ADn-96886a187/" target="_blank" rel="noopener" style="color: #F2F1ED">LinkedIn</a></span></div>
 <a href="#contacto" data-menu-close style="grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; padding-top: 20px; border-top: 1px solid #3A3936; color: #FF4A1C; font-size: 28px; font-weight: 600; line-height: 1">¿Hablamos?<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="2"></path></svg></a>
 </div>
 </div>
