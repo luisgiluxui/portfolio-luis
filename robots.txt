@@ -1,3 +1,4 @@
 User-agent: *
-Disallow: /
-# TEMPORAL hasta el lanzamiento. Después: Allow: / y Sitemap: https://luisgilmartin.com/sitemap.xml
+Allow: /
+
+Sitemap: https://luisgilmartin.com/sitemap.xml
