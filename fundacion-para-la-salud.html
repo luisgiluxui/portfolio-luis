@@ -77,6 +77,7 @@ a{color:#0F0F0F;text-decoration:none}a:hover{color:#5E5C57}
 .fs-v[style*="span 12"] .fs-v-tile{aspect-ratio:auto;padding:clamp(32px,4vw,64px) 0}
 .lg-dark .fs-v{--fs-tile:var(--bg)}
 .fs-v-tile img{display:block;width:100%;height:auto;max-height:100%;object-fit:contain}
+.fs-cmp{position:relative;width:58%;user-select:none;-webkit-user-select:none}.fs-cmp-top{position:absolute;inset:0;background:var(--fs-tile);clip-path:inset(0 calc(100% - var(--p)) 0 0)}.fs-cmp-top img{position:absolute;inset:0}.fs-cmp-h{position:absolute;top:-24px;bottom:-24px;left:var(--p);width:2px;margin-left:-1px;background:var(--fg);pointer-events:none}.fs-cmp-h span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--fg);color:var(--bg);display:flex;align-items:center;justify-content:center;transition:transform .25s cubic-bezier(.2,.8,.2,1)}.fs-cmp:hover .fs-cmp-h span,.fs-cmp input:focus-visible ~ .fs-cmp-h span{transform:scale(1.12)}.fs-cmp input{position:absolute;top:-24px;bottom:-24px;left:-22px;right:-22px;width:calc(100% + 44px);height:calc(100% + 48px);margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none;touch-action:pan-y}@media (max-width:860px){.fs-cmp{width:100%}.fs-cmp-h{top:-12px;bottom:-12px}}
 .fs-v figcaption{display:grid;grid-template-columns:110px 1fr;column-gap:16px;row-gap:4px;font-size:15px;line-height:1.45}
 .fs-v figcaption .lg-mono{color:var(--muted);grid-row:span 2;padding-top:3px}
 .fs-v figcaption strong{font-weight:600;font-size:17px}
@@ -300,7 +301,7 @@ html,body{overflow-x:clip}
 <figure class="fs-v" style="grid-column: span 12"><figcaption><span class="lg-mono">01</span><strong>Versión principal</strong><span>Imagotipo horizontal con el descriptor Novo Nordisk España. Es la firma por defecto en todas las piezas.</span></figcaption><div class="fs-v-tile" style="background: var(--fs-tile)"><img class="dk-src" src="img/p/fsnn/b/logo.webp" alt="Logotipo principal de la Fundación para la Salud" loading="lazy" width="1368" height="471" style="max-width: min(620px, 70%)"><img class="dk-alt" src="img/p/fsnn/b/logo-white.webp" alt="Logotipo principal de la Fundación para la Salud" loading="lazy" width="1368" height="471" style="max-width: min(620px, 70%)"></div></figure>
 <figure class="fs-v" style="grid-column: span 6"><figcaption><span class="lg-mono">02</span><strong>Versión vertical</strong><span>Para formatos estrechos o cuadrados: perfiles sociales, credenciales, aplicaciones de pequeño tamaño.</span></figcaption><div class="fs-v-tile" style="background: var(--fs-tile)"><img class="dk-src" src="img/p/fsnn/b/vertical-only.webp" alt="Versión vertical del logotipo" loading="lazy" width="665" height="718" style="height: 78%; width: auto"><img class="dk-alt" src="img/p/fsnn/b/vertical-only-dk.webp" alt="Versión vertical del logotipo" loading="lazy" width="665" height="718" style="height: 78%; width: auto"></div></figure>
 <figure class="fs-v" style="grid-column: span 6"><figcaption><span class="lg-mono">03</span><strong>Símbolo</strong><span>La F y la S unidas por el semicírculo. Funciona solo cuando la marca ya está presente o el espacio es mínimo.</span></figcaption><div class="fs-v-tile" style="background: var(--fs-tile)"><img src="img/p/fsnn/b/simbolo.webp" alt="Símbolo: la F y la S unidas con el semicírculo" loading="lazy" width="671" height="743" style="height: 70%; width: auto"></div></figure>
-<figure class="fs-v" style="grid-column: span 12"><figcaption><span class="lg-mono">04</span><strong>Construcción</strong><span>Retícula de proporciones y área de respeto: ningún elemento invade el espacio marcado alrededor del logotipo.</span></figcaption><div class="fs-v-tile" style="background: var(--fs-tile)"><img class="dk-src" src="img/p/fsnn/b/construccion.webp" alt="Construcción gráfica del logotipo" loading="lazy" width="2077" height="680" style="max-width: 58%"><img class="dk-alt" src="img/p/fsnn/b/construccion-dk.webp" alt="Construcción gráfica del logotipo" loading="lazy" width="2077" height="680" style="max-width: 58%"></div></figure>
+<figure class="fs-v" style="grid-column: span 12"><figcaption><span class="lg-mono">04</span><strong>Construcción</strong><span>Retícula de proporciones y área de respeto: ningún elemento invade el espacio marcado alrededor del logotipo.</span></figcaption><div class="fs-v-tile" style="background: var(--fs-tile)"><div class="fs-cmp" style="--p: 50%"><img class="dk-src" src="img/p/fsnn/b/construccion-v2.webp" alt="Construcción gráfica del logotipo" loading="lazy" width="2077" height="786"><img class="dk-alt" src="img/p/fsnn/b/construccion-v2-dk.webp" alt="Construcción gráfica del logotipo" loading="lazy" width="2077" height="786"><div class="fs-cmp-top"><img class="dk-src" src="img/p/fsnn/b/final-v2.webp" alt="Logotipo definitivo de la Fundación para la Salud" loading="lazy" width="2077" height="786"><img class="dk-alt" src="img/p/fsnn/b/final-v2-dk.webp" alt="Logotipo definitivo de la Fundación para la Salud" loading="lazy" width="2077" height="786"></div><div class="fs-cmp-h" aria-hidden="true"><span><svg width="18" height="18" viewBox="0 0 24 24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></span></div><input type="range" min="0" max="100" value="50" step="0.1" aria-label="Desliza para comparar la construcción con el logotipo definitivo"></div></div></figure>
 </section>
 <section class="lg-cols" style="padding: clamp(40px, 4vw, 64px) var(--gm) 0; row-gap: clamp(32px, 3.5vw, 48px)"><div class="fs-v" style="grid-column: 1 / -1"><figcaption><span class="lg-mono">05</span><strong>Usos de color</strong><span>Solo tres combinaciones: azul sobre fondo claro, blanco sobre True Blue y blanco sobre Light Blue. Así la firma mantiene siempre el contraste y la coherencia con Novo Nordisk.</span></figcaption></div>
 <figure class="fs-v" style="grid-column: span 4"><div class="fs-v-tile" style="background: #FFFFFF"><img src="img/p/fsnn/b/logo.webp" alt="Logotipo en azul sobre fondo claro" loading="lazy" width="1368" height="471" style="max-width: 72%"></div><figcaption><span class="lg-mono">Positivo</span><strong>Fondo claro</strong><span>Uso preferente en papelería, web y documentos.</span></figcaption></figure>
@@ -955,6 +956,18 @@ function lgToggleTheme( e ) {
     } );
   } );
 } )( );
+</script>
+
+<script>
+/**
+ * Before/after slider: reveals the final FSNN logo over its construction grid.
+ */
+document.querySelectorAll( '.fs-cmp' ).forEach( ( box ) => {
+  const input = box.querySelector( 'input' );
+  const set = ( ) => box.style.setProperty( '--p', input.value + '%' );
+  input.addEventListener( 'input', set );
+  set( );
+} );
 </script>
 </body>
 </html>
