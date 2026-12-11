@@ -222,6 +222,8 @@ html,body{overflow-x:clip}
 @media (max-width:640px){.lg-fcols{grid-template-columns:1fr !important;gap:28px !important}.lg-cta{font-size:15vw !important;gap:12px !important}.lg-cta > span{white-space:nowrap}}
 .lg-mfoot{grid-template-columns:auto auto !important;justify-content:space-between}.lg-mfoot a[href^="mailto"],.lg-fcols a[href^="mailto"]{white-space:nowrap}@media (max-width:360px){.lg-mfoot{grid-template-columns:1fr !important}}@media (min-width:641px) and (max-width:980px){.lg-fcols{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.lg-fcols > div:first-child{grid-column:1 / -1}}
 </style>
+<style>.lg-404-gl{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:5;opacity:0}</style>
+<style>.lg-404{position:relative;min-height:100svh;margin-top:-74px;padding:calc(74px + 40px) var(--gm) 96px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.lg-404-t{margin:0;font-size:clamp(60px,19vw,232px);line-height:.84;letter-spacing:-.045em;font-weight:600}.lg-404-l{display:block;overflow:hidden;padding:.02em .12em .16em;margin-bottom:-.16em}.lg-404-r{animation-duration:1.4s;animation-timing-function:cubic-bezier(.16,1,.3,1)}.lg-404-s{animation-duration:1.2s;animation-timing-function:cubic-bezier(.16,1,.3,1)}.lg-404-p{margin:clamp(28px,3.4vw,48px) 0 0;color:var(--muted);line-height:1.5}.lg-404-p .lg-404-l{padding:0;margin:0}.lg-404-bar{position:absolute;left:var(--gm);right:var(--gm);bottom:28px;display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:end}.lg-404-bar .lg-404-l{padding:0 0 2px;margin:0}.lg-404-bar > :first-child{justify-self:start}.lg-404-bar > :last-child{justify-self:end}.lg-404-bar a{color:var(--fg)}@media (max-width:600px){.lg-404-bar{grid-template-columns:1fr 1fr}.lg-404-bar > :nth-child(2){grid-column:1 / -1;grid-row:1;justify-self:center;margin-bottom:12px}}</style>
 </head>
 <body>
 
@@ -254,12 +256,7 @@ html,body{overflow-x:clip}
 
 <div class="lg-main" style="top: 0px">
 <div class="lg-shade" aria-hidden="true" style="opacity: 0"></div>
-<section style="padding: calc(74px + clamp(56px, 9vw, 140px)) var(--gm) clamp(160px, 20vw, 280px); margin-top: -74px; min-height: 100svh; display: flex; flex-direction: column; justify-content: center">
-<span class="lg-mono lg-fade" style="color: var(--muted); animation-delay: .15s">[ Error 404 ]</span>
-<h1 aria-label="404" style="margin: clamp(12px, 2vw, 24px) 0 0; display: flex; align-items: baseline; gap: 0.08em; font-size: clamp(120px, 30vw, 380px); line-height: 1; letter-spacing: -0.04em; font-weight: 600; white-space: nowrap"><span class="lg-line" aria-hidden="true"><span class="lg-rise" style="animation-delay: 0.25s">4</span></span><span class="lg-pic" aria-hidden="true" style="display: inline-block; width: 1.05em; height: 0.62em; overflow: hidden; position: relative; background: #D9D4C7; animation-delay: .55s"><img src="/img/hero.gif" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></span><span class="lg-line" aria-hidden="true"><span class="lg-rise" style="animation-delay: 0.35s">4</span></span></h1>
-<p class="lg-fade" style="margin: clamp(20px, 3vw, 40px) 0 0; max-width: 620px; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.15; font-weight: 500; animation-delay: .7s">Esta página no existe o ha cambiado de dirección. Los proyectos siguen todos aquí.</p>
-<div class="lg-fade" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(28px, 3.4vw, 48px); animation-delay: .85s"><a class="lg-btn" href="/"><span class="lg-btn-t">Volver al inicio</span><span class="lg-btn-ic"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></span></a><a class="lg-btn" href="/trabajos"><span class="lg-btn-t">Ver trabajos</span><span class="lg-btn-ic"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></span></a></div>
-</section>
+<section class="lg-404" aria-labelledby="lg-404-h"><h1 id="lg-404-h" class="lg-404-t" aria-label="¡Vaya! Página no encontrada"><span class="lg-404-l"><span class="lg-rise lg-404-r" style="animation-delay: 0.2s; font-weight: 300">¡Vaya!</span></span><span class="lg-404-l"><span class="lg-rise lg-404-r" style="animation-delay: 0.3s">página no</span></span><span class="lg-404-l"><span class="lg-rise lg-404-r" style="animation-delay: 0.4s">encontrada</span></span></h1><p class="lg-404-p lg-mono"><span class="lg-404-l"><span class="lg-rise lg-404-s" style="animation-delay: .6s">Esta página no existe o ha cambiado de dirección.</span></span><span class="lg-404-l"><span class="lg-rise lg-404-s" style="animation-delay: .7s">Los proyectos siguen todos aquí.</span></span></p><div class="lg-404-bar lg-mono"><span class="lg-404-l"><span class="lg-rise lg-404-s" style="animation-delay: .8s">Madrid, ES_<time data-clock>00:00:00</time></span></span><span class="lg-404-l"><a class="lg-rise lg-404-s lg-link" href="/" style="animation-delay: .85s">Volver al inicio</a></span><span class="lg-404-l"><span class="lg-rise lg-404-s" style="animation-delay: .9s">Error 404</span></span></div></section>
 
 
 </div>
@@ -925,6 +922,250 @@ function lgToggleTheme( e ) {
       run( );
     } );
   } );
+} )( );
+</script>
+<script>
+/**
+ * 404 title smear: while the cursor is over the title, a WebGL layer
+ * redraws it and drags it in a radial blur towards a lagging cursor.
+ * The DOM title is shown whenever the effect is at rest, so the intro
+ * animations and accessibility stay untouched. Desktop only.
+ */
+( ( ) => {
+  const title = document.querySelector( '.lg-404-t' );
+  if ( !title || !window.matchMedia( '(hover: hover) and (pointer: fine)' ).matches || window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
+    return;
+  }
+  const canvas = document.createElement( 'canvas' );
+  canvas.className = 'lg-404-gl';
+  canvas.setAttribute( 'aria-hidden', 'true' );
+  const gl = canvas.getContext( 'webgl', { alpha: true, premultipliedAlpha: true, antialias: false } );
+  if ( !gl ) {
+    return;
+  }
+  document.body.appendChild( canvas );
+
+  const VS = 'attribute vec2 p;uniform vec4 uRect;uniform vec2 uRes;varying vec2 vUv;void main(){vUv=p;vec2 q=(uRect.xy+p*uRect.zw)/uRes*2.0-1.0;gl_Position=vec4(q,0.0,1.0);}';
+  const FS = [
+    'precision highp float;',
+    'varying vec2 vUv;uniform sampler2D uTex;uniform vec2 uRes;uniform vec4 uRect;uniform vec2 uMouse;uniform float uStrength;',
+    'float hash(vec2 c){return fract(sin(dot(c,vec2(12.9898,78.233)))*43758.5453);}',
+    'void main(){',
+    '  float m=min(uRes.x,uRes.y);',
+    '  vec2 toMouse=uMouse-gl_FragCoord.xy;',
+    '  float d=length(toMouse)/m;',
+    '  float k=pow(clamp(1.0-d/0.26,0.0,1.0),0.82)*0.55*uStrength;',
+    '  if(k<=0.0){gl_FragColor=texture2D(uTex,vUv);return;}',
+    '  vec2 delta=toMouse*k/uRect.zw;',
+    '  float j=hash(gl_FragCoord.xy);',
+    '  vec4 sum=vec4(0.0);float tot=0.0;',
+    '  for(float t=-20.0;t<=20.0;t++){float pc=(t+j-0.8)/20.0;float w=1.0-abs(pc);sum+=texture2D(uTex,vUv+delta*pc)*w;tot+=w;}',
+    '  gl_FragColor=sum/tot;',
+    '}'
+  ].join( '\n' );
+  const compile = ( type, src ) => {
+    const s = gl.createShader( type );
+    gl.shaderSource( s, src );
+    gl.compileShader( s );
+    if ( !gl.getShaderParameter( s, gl.COMPILE_STATUS ) ) {
+      throw new Error( gl.getShaderInfoLog( s ) );
+    }
+    return s;
+  };
+  let prog;
+  try {
+    prog = gl.createProgram( );
+    gl.attachShader( prog, compile( gl.VERTEX_SHADER, VS ) );
+    gl.attachShader( prog, compile( gl.FRAGMENT_SHADER, FS ) );
+    gl.linkProgram( prog );
+    if ( !gl.getProgramParameter( prog, gl.LINK_STATUS ) ) {
+      throw new Error( gl.getProgramInfoLog( prog ) );
+    }
+  } catch ( err ) {
+    canvas.remove( );
+    return;
+  }
+  gl.useProgram( prog );
+  gl.bindBuffer( gl.ARRAY_BUFFER, gl.createBuffer( ) );
+  gl.bufferData( gl.ARRAY_BUFFER, new Float32Array( [ 0, 0, 1, 0, 0, 1, 1, 1 ] ), gl.STATIC_DRAW );
+  const loc = gl.getAttribLocation( prog, 'p' );
+  gl.enableVertexAttribArray( loc );
+  gl.vertexAttribPointer( loc, 2, gl.FLOAT, false, 0, 0 );
+  const U = {};
+  [ 'uTex', 'uRes', 'uRect', 'uMouse', 'uStrength' ].forEach( ( n ) => { U[ n ] = gl.getUniformLocation( prog, n ); } );
+  const tex = gl.createTexture( );
+  gl.bindTexture( gl.TEXTURE_2D, tex );
+  [ gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER ].forEach( ( p ) => gl.texParameteri( gl.TEXTURE_2D, p, gl.LINEAR ) );
+  [ gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T ].forEach( ( p ) => gl.texParameteri( gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE ) );
+  gl.pixelStorei( gl.UNPACK_FLIP_Y_WEBGL, true );
+  gl.pixelStorei( gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true );
+  gl.uniform1i( U.uTex, 0 );
+
+  const src = document.createElement( 'canvas' );
+  const ctx = src.getContext( '2d' );
+  const glyphs = Array.from( title.querySelectorAll( '.lg-404-r' ) );
+  const pic = title.querySelector( '.lg-pic' );
+  const img = pic ? pic.querySelector( 'img' ) : null;
+
+  /**
+   * Finds a glyph's baseline in the viewport with a zero-size probe.
+   *
+   * @param {HTMLElement} el Glyph span.
+   * @return {number} Baseline y in CSS px.
+   */
+  const baselineOf = ( el ) => {
+    const probe = document.createElement( 'span' );
+    probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+    el.appendChild( probe );
+    const y = probe.getBoundingClientRect( ).top;
+    probe.remove( );
+    return y;
+  };
+
+  /**
+   * Paints the title into the source canvas, in viewport space around the
+   * padded plane, and uploads it as the texture.
+   *
+   * @param {DOMRect} plane Padded title rect.
+   * @param {number} s Texture scale.
+   */
+  const paint = ( plane, s ) => {
+    const w = Math.max( 1, Math.round( plane.width * s ) );
+    const h = Math.max( 1, Math.round( plane.height * s ) );
+    if ( src.width !== w || src.height !== h ) {
+      src.width = w;
+      src.height = h;
+    }
+    ctx.setTransform( 1, 0, 0, 1, 0, 0 );
+    ctx.clearRect( 0, 0, w, h );
+    ctx.setTransform( s, 0, 0, s, -plane.left * s, -plane.top * s );
+    glyphs.forEach( ( el ) => {
+      const cs = getComputedStyle( el );
+      const r = el.getBoundingClientRect( );
+      ctx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      ctx.fillStyle = cs.color;
+      ctx.textBaseline = 'alphabetic';
+      if ( 'letterSpacing' in ctx ) {
+        ctx.letterSpacing = cs.letterSpacing;
+      }
+      ctx.fillText( el.textContent, r.left, baselineOf( el ) );
+    } );
+    if ( pic ) {
+      const r = pic.getBoundingClientRect( );
+      ctx.save( );
+      ctx.beginPath( );
+      ctx.rect( r.left, r.top, r.width, r.height );
+      ctx.clip( );
+      ctx.fillStyle = getComputedStyle( pic ).backgroundColor;
+      ctx.fillRect( r.left, r.top, r.width, r.height );
+      if ( img && img.complete && img.naturalWidth ) {
+        const k = Math.max( r.width / img.naturalWidth, r.height / img.naturalHeight );
+        const iw = img.naturalWidth * k;
+        const ih = img.naturalHeight * k;
+        ctx.drawImage( img, r.left + ( r.width - iw ) / 2, r.top + ( r.height - ih ) / 2, iw, ih );
+      }
+      ctx.restore( );
+    }
+    gl.bindTexture( gl.TEXTURE_2D, tex );
+    gl.texImage2D( gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src );
+  };
+
+  /**
+   * Box around what is actually drawn ( the h1 itself spans the full width ).
+   *
+   * @return {{left:number,right:number,top:number,bottom:number}} Viewport box.
+   */
+  const bounds = ( ) => {
+    const rs = [ ...glyphs, pic ].filter( Boolean ).map( ( el ) => el.getBoundingClientRect( ) );
+    return {
+      left: Math.min( ...rs.map( ( r ) => r.left ) ),
+      right: Math.max( ...rs.map( ( r ) => r.right ) ),
+      top: Math.min( ...rs.map( ( r ) => r.top ) ),
+      bottom: Math.max( ...rs.map( ( r ) => r.bottom ) )
+    };
+  };
+  const target = { x: 0, y: 0 };
+  const mouse = { x: 0, y: 0 };
+  let strength = 0;
+  let inside = false;
+  let shown = false;
+  let last = performance.now( );
+  const LAG = 0.16; // s, how far the smear trails the cursor
+
+  addEventListener( 'mousemove', ( e ) => {
+    target.x = e.clientX;
+    target.y = e.clientY;
+    const r = bounds( );
+    inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    if ( !shown && inside && strength === 0 ) {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    }
+  }, { passive: true } );
+  document.addEventListener( 'mouseout', ( e ) => {
+    if ( !e.relatedTarget ) {
+      inside = false;
+    }
+  } );
+
+  const frame = ( now ) => {
+    const dt = Math.min( 0.05, ( now - last ) / 1000 );
+    last = now;
+    const a = 1 - Math.exp( -dt / LAG );
+    mouse.x += ( target.x - mouse.x ) * a;
+    mouse.y += ( target.y - mouse.y ) * a;
+    strength += ( ( inside ? 1 : 0 ) - strength ) * a;
+    if ( !inside && strength < 0.003 ) {
+      strength = 0;
+    }
+    const on = strength > 0;
+    if ( on !== shown ) {
+      shown = on;
+      canvas.style.opacity = on ? '1' : '0';
+      title.style.visibility = on ? 'hidden' : '';
+    }
+    if ( on ) {
+      const dpr = Math.min( window.devicePixelRatio || 1, 2 );
+      const W = Math.round( innerWidth * dpr );
+      const H = Math.round( innerHeight * dpr );
+      if ( canvas.width !== W || canvas.height !== H ) {
+        canvas.width = W;
+        canvas.height = H;
+      }
+      const r = title.getBoundingClientRect( );
+      const pad = Math.min( innerWidth, innerHeight ) * 0.14;
+      const plane = { left: r.left - pad, top: r.top - pad, width: r.width + pad * 2, height: r.height + pad * 2 };
+      paint( plane, Math.min( dpr, 1.5 ) );
+      gl.viewport( 0, 0, W, H );
+      gl.uniform2f( U.uRes, W, H );
+      gl.uniform4f( U.uRect, plane.left * dpr, ( innerHeight - plane.top - plane.height ) * dpr, plane.width * dpr, plane.height * dpr );
+      gl.uniform2f( U.uMouse, mouse.x * dpr, ( innerHeight - mouse.y ) * dpr );
+      gl.uniform1f( U.uStrength, strength );
+      gl.clearColor( 0, 0, 0, 0 );
+      gl.clear( gl.COLOR_BUFFER_BIT );
+      gl.drawArrays( gl.TRIANGLE_STRIP, 0, 4 );
+    }
+    requestAnimationFrame( frame );
+  };
+  requestAnimationFrame( frame );
+} )( );
+</script>
+<script>
+/**
+ * Live Madrid clock for the 404 footer line.
+ */
+( ( ) => {
+  const els = document.querySelectorAll( '[data-clock]' );
+  if ( !els.length ) {
+    return;
+  }
+  const fmt = new Intl.DateTimeFormat( 'es-ES', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false } );
+  const tick = ( ) => {
+    const t = fmt.format( new Date( ) );
+    els.forEach( ( el ) => { el.textContent = t; } );
+  };
+  tick( );
+  setInterval( tick, 1000 );
 } )( );
 </script>
 </body>
