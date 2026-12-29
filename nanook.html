@@ -325,7 +325,7 @@ html,body{overflow-x:clip}
 <div class="lg-mono" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; color: var(--fmuted)">
 <span>©2026 Luis Gil</span>
 <span>[ Madrid, ES ]</span>
-<a class="lg-link" href="legal" style="color: var(--fmuted)">Legal y privacidad</a>
+<a class="lg-link" href="legal" style="color: var(--fmuted)">Legal y privacidad</a> <span style="color: var(--fmuted)">·</span> <a class="lg-link" href="legal#cookies" data-cookies-open style="color: var(--fmuted)">Cookies</a>
 </div>
 <p class="lg-mono" style="margin: calc(-1 * clamp(56px, 8vw, 120px) + 14px) 0 0; color: var(--fmuted); line-height: 1.6">La mayoría de proyectos se desarrollaron en Actycrea. Marcas y logotipos propiedad de sus respectivos titulares.</p>
 </footer>
@@ -916,6 +916,131 @@ function lgToggleTheme( e ) {
       run( );
     } );
   } );
+} )( );
+</script>
+<style>
+.lg-ck{position:fixed;right:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,24px);z-index:70;width:min(420px,calc(100vw - 24px));background:#0F0F0F;color:#F2F1ED;border:1px solid rgba(242,241,237,.14);border-radius:14px;padding:20px 20px 18px;font-family:'Darker Grotesque',system-ui,sans-serif;font-size:19px;line-height:1.15;box-shadow:0 24px 60px -24px rgba(0,0,0,.45);transform:translateY(16px);opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s ease,visibility 0s linear .5s}
+.lg-ck.is-on{transform:none;opacity:1;visibility:visible;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s ease}
+.lg-ck-k{display:block;margin-bottom:10px;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#9C9A94}
+.lg-ck p{margin:0;font-weight:500}
+.lg-ck p a{color:#F2F1ED;text-decoration:underline;text-underline-offset:3px}
+.lg-ck-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.lg-ck-b button{min-height:44px;border-radius:999px;border:1px solid rgba(242,241,237,.6);background:transparent;color:#F2F1ED;font:inherit;font-size:17px;font-weight:600;cursor:pointer;transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+.lg-ck-b button:hover,.lg-ck-b button:focus-visible{background:#F2F1ED;color:#0F0F0F;border-color:#F2F1ED;outline:none}
+.lg-ck-open{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+@media (max-width:600px){.lg-ck{left:12px;right:12px;bottom:12px;width:auto}}
+@media (prefers-reduced-motion: reduce){.lg-ck,.lg-ck.is-on{transition:none}}
+</style>
+<div class="lg-ck" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
+<span class="lg-ck-k">[ Cookies ]</span>
+<p>Uso Google Analytics para saber cuánta gente visita la web y qué proyectos interesan más. Solo se activa si aceptas. <a href="legal#cookies">Más información</a></p>
+<div class="lg-ck-b"><button type="button" data-ck="denied">Rechazar</button><button type="button" data-ck="granted">Aceptar</button></div>
+</div>
+<script>
+/**
+ * Cookie consent for Google Analytics ( GA4 + Consent Mode v2 ).
+ * Nothing from Google loads until the visitor accepts. The choice is kept for
+ * 12 months and can be changed from the "Cookies" link in the footer.
+ */
+( ( ) => {
+  const GA_ID = 'G-WLEG1PFK3E';
+  const KEY = 'lg-consent';
+  const MAX_AGE = 365 * 24 * 3600 * 1000;
+  const box = document.querySelector( '.lg-ck' );
+  if ( !box ) {
+    return;
+  }
+  window.dataLayer = window.dataLayer || [ ];
+  window.gtag = window.gtag || function ( ) { window.dataLayer.push( arguments ); };
+  window.gtag( 'consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' } );
+
+  /**
+   * Reads the stored choice, ignoring it once it is older than a year.
+   *
+   * @return {?string} 'granted', 'denied' or null.
+   */
+  const read = ( ) => {
+    try {
+      const v = JSON.parse( localStorage.getItem( KEY ) || 'null' );
+      return v && ( Date.now( ) - v.t ) < MAX_AGE ? v.c : null;
+    } catch ( err ) {
+      return null;
+    }
+  };
+  const save = ( c ) => {
+    try {
+      localStorage.setItem( KEY, JSON.stringify( { c, t: Date.now( ) } ) );
+    } catch ( err ) {
+      // Storage blocked: the banner will simply ask again next time.
+    }
+  };
+
+  let loaded = false;
+  const loadGa = ( ) => {
+    window.gtag( 'consent', 'update', { analytics_storage: 'granted' } );
+    if ( loaded ) {
+      return;
+    }
+    loaded = true;
+    const s = document.createElement( 'script' );
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild( s );
+    window.gtag( 'js', new Date( ) );
+    window.gtag( 'config', GA_ID );
+  };
+
+  /**
+   * Deletes Google Analytics cookies after a withdrawal.
+   */
+  const clearGa = ( ) => {
+    const host = location.hostname;
+    const domains = [ '', host, '.' + host, '.' + host.split( '.' ).slice( -2 ).join( '.' ) ];
+    document.cookie.split( ';' ).map( ( c ) => c.split( '=' )[ 0 ].trim( ) ).filter( ( n ) => /^_ga/.test( n ) ).forEach( ( n ) => {
+      domains.forEach( ( d ) => {
+        document.cookie = n + '=; Max-Age=0; path=/' + ( d ? '; domain=' + d : '' );
+      } );
+    } );
+  };
+
+  const show = ( ) => {
+    box.hidden = false;
+    requestAnimationFrame( ( ) => box.classList.add( 'is-on' ) );
+  };
+  const hide = ( ) => {
+    box.classList.remove( 'is-on' );
+    window.setTimeout( ( ) => { box.hidden = true; }, 500 );
+  };
+
+  box.querySelectorAll( '[data-ck]' ).forEach( ( btn ) => {
+    btn.addEventListener( 'click', ( ) => {
+      const c = btn.dataset.ck;
+      const was = read( );
+      save( c );
+      hide( );
+      if ( c === 'granted' ) {
+        loadGa( );
+      } else if ( was === 'granted' ) {
+        window.gtag( 'consent', 'update', { analytics_storage: 'denied' } );
+        clearGa( );
+        location.reload( );
+      }
+    } );
+  } );
+  document.querySelectorAll( '[data-cookies-open]' ).forEach( ( el ) => {
+    el.addEventListener( 'click', ( e ) => {
+      e.preventDefault( );
+      show( );
+    } );
+  } );
+
+  const choice = read( );
+  if ( choice === 'granted' ) {
+    loadGa( );
+  } else if ( choice === null ) {
+    // Let the intro play before asking.
+    window.setTimeout( show, document.querySelector( '.lg-ld' ) ? 4200 : 900 );
+  }
 } )( );
 </script>
 </body>
